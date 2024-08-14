@@ -1,0 +1,39 @@
+.header {
+  $header: &;
+  @include block();
+  background-color: #fff;
+  border-bottom: 1px solid #E7EBEB;
+  z-index: 1;
+
+  .row {
+    align-items: center;
+    min-height: 72px;
+    padding: 0 9px;
+
+    // @media (max-width: $screen_md) {
+    //   min-height: 37px;
+    // }
+  }
+
+  .col {
+    &:last-child {
+      align-items: flex-end;
+    }
+  }
+
+  &--narrow {
+    #{$cont} {
+      max-width: 480px;
+    }
+  }
+}
+
+.logo {
+  @include inline_block();
+  width: 159px;
+  height: 38px;
+  user-select: none;
+  z-index: 1;
+  background: url('../../images/logo.svg') center no-repeat;
+  background-size: contain;
+}

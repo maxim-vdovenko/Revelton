@@ -1,0 +1,408 @@
+.button {
+  $butt: &;
+  $time: .1s;
+  @include inline_flex();
+  height: 36px;
+  padding: 0 37px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: $color_white;
+  border: none;
+  border-radius: 8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  background-color: $color_red;
+  background-repeat: no-repeat;
+  transition: background-color $time ease-in-out,
+              border-color $time ease-in-out,
+              box-shadow $time ease-in-out,
+              color $time ease-in-out;
+          
+  &:hover {
+    box-shadow: 3px 1px 10px 1px rgba(234, 112, 111, .3);
+  }
+
+  &:active {
+    background-color: $color_red_dark;
+    box-shadow: none;
+  }
+
+  svg {
+    position: relative;
+    fill: none;
+    margin-right: 10px;
+
+    path {
+      stroke-width: 2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke $time ease-in-out;
+    }
+  }
+
+  &#{$butt}--notActive {
+    background-color: $color_gray_light !important;
+    color: $color_gray !important;
+    box-shadow: none !important;
+    cursor: auto;
+  }
+
+  &--secondary {
+    background-color: $color_green;
+    border: 1px solid $color_green;
+
+    &:hover {
+      box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .3);
+    }
+  
+    &:active {
+      background-color: $color_green_dark;
+      box-shadow: none;
+    }
+
+    &#{$butt}--notActive {
+      border: none !important;
+    }
+  }
+
+  &--tertiary {
+    background-color: $color_white;
+    border: 1px solid $color_red;
+    color: $color_red;
+
+    &:hover {
+      box-shadow: 3px 1px 10px 1px rgba(234, 112, 111, .3);
+    }
+  
+    &:active {
+      background-color: $color_red_light;
+      box-shadow: none;
+    }
+
+    &#{$butt}--notActive {
+      border: none !important;
+    }
+  }
+
+  &--quaternary {
+    background-color: $color_white;
+    border: 1px solid $color_green;
+    color: $color_green;
+
+    &:hover {
+      box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .3);
+    }
+  
+    &:active {
+      background-color: $color_green_light;
+      box-shadow: none;
+    }
+
+    &#{$butt}--notActive {
+      border: none !important;
+    }
+  }
+}
+
+.icon {
+  $time: .1s;
+  @include block();
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid $color_green;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  background-color: $color_white;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-color $time ease-in-out,
+              border-color $time ease-in-out,
+              box-shadow $time ease-in-out;
+
+  &:hover {
+    box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .2);
+  }
+
+  &:active {
+    background-color: $color_green_light;
+    box-shadow: none;
+  }
+
+  &--edit {
+    background-image: url('../../images/edit-green.svg');
+    background-size: 19px auto;
+  }
+
+  &--delete {
+    background-image: url('../../images/delete-green.svg');
+    background-size: 18px auto;
+  }
+}
+
+.peopleIcons {
+  @include flex();
+
+  &__box {
+    @include block();
+    min-width: 17px;
+    height: 26px;
+
+    &:before, &:after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: '';
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      transition: all .05s ease-in-out;
+    }
+
+    &:before {
+      background-image: url('../../images/people-green.svg');
+      opacity: 0;
+    }
+
+    &:after {
+      background-image: url('../../images/people-gray.svg');
+      opacity: 1;
+    }
+
+    &.active {
+      &:before {
+        opacity: 1;
+      }
+  
+      &:after {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.language {
+  $lan: &;
+  $lanTimeOpen: .1s;
+  $lanTime: .04s;
+  @include inline_block();
+  user-select: none;
+
+  &__head {
+    @include flex();
+    align-items: center;
+    height: 32px;
+    cursor: pointer;
+
+    span {
+      min-width: 35px;
+      margin-right: 2px;
+      font-size: 18px;
+      line-height: 23px;
+      color: #333;
+    }
+
+    &:after {
+      @include inline_block();
+      top: 1px;
+      min-width: 16px;
+      height: 16px;
+      content: '';
+      background: url('../../images/arrow-dropdown-dark.svg') center no-repeat;
+      background-size: 12px auto;
+      transition: transform $lanTimeOpen * 2 ease-in-out;
+    }
+  }
+
+  &__body {
+    position: absolute;
+    top: 32px;
+    left: -8px;
+    background-color: #fff;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity $lanTimeOpen ease-in-out;
+
+    li {
+      @include flex();
+      align-items: center;
+      min-width: 70px;
+      height: 31px;
+      padding: 1px 8px 4px 8px;
+      cursor: pointer;
+      transition: background-color $lanTime ease-in-out, 
+                  box-shadow $lanTime ease-in-out;
+
+      &:not(:last-child) {
+        margin-bottom: 7px;
+      }
+
+      &:hover {
+        background-color: rgba(186, 203, 209, .2);
+      }
+
+      &.active {
+        box-shadow: 2px 0 0 0 $color_green inset;
+        background-color: rgba(186, 203, 209, .2);
+
+        span {
+          font-weight: 700;
+        }
+      }
+    }
+
+    span {
+      text-transform: uppercase;
+      font-size: 18px;
+      line-height: 18px;
+    }
+  }
+
+  &.open {
+    #{$lan}__head {
+      &:after {
+        transform: rotate(180deg);
+      }
+    }
+
+    #{$lan}__body {
+      pointer-events: all;
+      opacity: 1;
+    }
+  }
+}
+
+.input-field {
+  @include block();
+
+  &__title {
+    @include inline_block();
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 18px;
+    padding-right: 6px;
+    color: $color_gray_2;
+
+    sup {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 12px;
+      line-height: 16px;
+      color: $color_green;
+    }
+  }
+
+  &__block {
+    @include block();
+  }
+
+  &__value {
+    @include placeholder(#ADADAD);
+    @include block();
+    width: 100%;
+    height: 36px;
+    padding: 0 40px 0 8px;
+    background-color: $color_white;
+    border: 1px solid $color_gray;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 23px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__clean {
+    position: absolute;
+    width: 32px;
+    height: 100%;
+    top: 0;
+    right: 0;
+    background: url('../../images/close-dark.svg') center no-repeat;
+    background-size: 11px auto;
+    cursor: pointer;
+    user-select: none;
+  }
+}
+
+// .checkBox {
+//   @include block();
+
+//   input {
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     width: 0;
+//     height: 0;
+//     opacity: 0;
+
+//     & + label {
+//       @include inline_block();
+//       min-height: 18px;
+//       padding: 2px 0 0 30px;
+//       font-weight: 500;
+//       font-size: 14px;
+//       line-height: 14px;
+//       color: #050505;
+//       cursor: pointer;
+//       user-select: none;
+
+//       &:before {
+//         position: absolute;
+//         top: 0;
+//         left: 0;
+//         width: 16px;
+//         height: 16px;
+//         background-color: #fff;
+//         border: 1px solid #B5B5B5;
+//         border-radius: 4px;
+//         content: '';
+//       }
+
+//       &:after {
+//         position: absolute;
+//         top: 0;
+//         left: 0;
+//         width: 16px;
+//         height: 16px;
+//         content: '';
+//         opacity: 0;
+//       }
+//     }
+
+//     &:checked {
+//       & + label {
+//         &:after {
+//           opacity: 1;
+//         }
+
+//         &:before {
+//           background-color: $color_blue;
+//           border: 1px solid $color_blue;
+//         }
+//       }
+//     }
+//   }
+
+//   a {
+//     @include inline_block();
+//     font-weight: inherit;
+//     font-size: inherit;
+//     line-height: inherit;
+//     text-decoration: none;
+//     color: #8C93E7;
+
+//     &:hover {
+//       text-decoration: underline;
+//     }
+//   }
+// }

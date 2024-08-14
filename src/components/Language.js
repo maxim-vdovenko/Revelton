@@ -1,0 +1,30 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+const Language = () => {
+  const rootEl = useRef(null);
+  const [active, setActive] = useState(false);
+  const [currentName, setCurrentName] = useState('EN');
+  const name = ['EN', 'DE', 'PL', 'RU', 'CS'];
+
+  useEffect(() => {
+    const onClick = e => rootEl.current.contains(e.target) || setActive(false);
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  return (
+    <div className={`language ${active ? 'open' : ''}`} ref={rootEl}>
+      <div className="language__head" onClick={() => active ? setActive(false) : setActive(true)}><span>{currentName}</span></div>
+      <ul className="language__body">
+        {name.map((element, index) => {
+          return <li className={currentName === element ? 'active' : ''} onClick={() => {
+            setCurrentName(element);
+            setActive(false);
+          }} key={'language-' + element}><span>{element}</span></li>
+        })}
+      </ul>
+    </div>
+  ) 
+}
+
+export default Language;

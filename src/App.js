@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-function App() {
+import StepContactInfo from './pages/StepContactInfo';
+import StepGuestDetails from './pages/StepGuestDetails';
+import StepExtraServices from './pages/StepExtraServices';
+import StepCompleted from './pages/StepCompleted';
+
+const App = () => {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <main className="main">
+        
+        <Router>
+
+          <Routes>
+            <Route path="/step-contact-information" element={<StepContactInfo />} />
+            <Route path="/step-guest-details" element={<StepGuestDetails />} />
+            <Route path="/step-extra-services" element={<StepExtraServices />} />
+            <Route path="/step-completed" element={<StepCompleted />} />
+          </Routes>
+
+        </Router>
+
+      </main>
+    </>
   );
 }
 

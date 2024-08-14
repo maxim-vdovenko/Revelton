@@ -1,0 +1,258 @@
+.step {
+  $step: &;
+  @include block();
+  padding-bottom: 32px;
+
+  #{$cont} {
+    max-width: 480px;
+  }
+
+  &__bar {
+    @include block();
+    height: 7px;
+    overflow: hidden;
+
+    &-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background-color: $color_green;
+      transition: width 1s ease-in-out;
+    }
+  }
+
+  &__container {
+    @include block();
+    padding: 38px $side 32px $side;
+    background-color: $color_white;
+    box-shadow: 0 4px 59px -24px rgba(0, 0, 0, .1);
+  }
+
+  &__title {
+    @include block();
+
+    h2, h3 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 35px;
+    }
+
+    p {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 18px;
+      line-height: 23px;
+      color: $color_gray_2;
+    }
+  }
+
+  &__subTitle {
+    @include block();
+    margin: 39px 0 17px 0;
+
+    h2, h3 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 26px;
+    }
+
+    p {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray_2;
+    }
+  }
+
+  &__field {
+    @include block();
+
+    &--first {
+      margin-top: 44px;
+    }
+  }
+
+  &__type {
+    @include flex();
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: -7px -8px;
+
+    .button {
+      margin: 8px;
+    }
+  }
+
+  &__agreements {
+    @include block(center);
+    margin-top: 17px;
+    font-size: 18px;
+    line-height: 23px;
+    color: $color_gray_2;
+
+    a {
+      font-size: inherit;
+      line-height: inherit;
+      color: $color_blue;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__checkInCompleted {
+    @include block();
+    width: 82px;
+    height: 82px;
+    margin: 20px auto 0 auto;
+    background: url('../../images/check-in-completed-green.svg') center no-repeat;
+    background-size: contain;
+  }
+
+  &__guest {
+    @include block();
+    margin-top: 21px;
+
+    &-block {
+      @include flex();
+    }
+
+    &-box {
+      @include flex();
+      align-items: center;
+      flex: 1;
+      min-height: 86px;
+
+      &:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      &:last-child {
+        justify-content: flex-end;
+      }
+
+      .icon {
+        top: 2px;
+
+        &:not(:first-child) {
+          margin-left: 16px;
+        }
+      }
+    }
+
+    &-title {
+      @include block();
+      margin-bottom: 1px;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray_2;
+    }
+
+    &-name {
+      @include block();
+      font-size: 18px;
+      line-height: 23px;
+    }
+
+    &-add {
+      @include flex();
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    &-addBox {
+      position: relative;
+    }
+  }
+
+  &__order {
+    $order: &;
+    @include block();
+    margin: 38px 0 -10px 0;
+
+    &-cont {
+      @include block();
+      padding: 27px 24px;
+      margin-top: 10px;
+      background-color: rgba(186, 203, 209, 0.2);
+    }
+
+    &-contWrapper {
+      @include block();
+    }
+
+    &-title {
+      @include block();
+      margin-bottom: 6px;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray_2;
+    }
+
+    &-box {
+      @include flex();
+      align-items: flex-end;
+      justify-content: space-between;
+
+      &:first-child {
+        padding-bottom: 2px;
+      }
+
+      &:not(:last-child, :first-child) {
+        padding: 26px 0 4px 0;
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid $color_gray;
+      }
+
+      &:last-child {
+        padding-top: 8px;
+        
+        b:last-child {
+          top: 4px;
+          font-size: 28px;
+          line-height: 36px;
+        }
+      }
+
+      p, b {
+        font-size: 18px;
+        line-height: 23px;
+
+        &:last-child {
+          padding-left: 15px;
+        }
+      }
+
+      b {
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__button {
+    @include flex();
+    margin: 41px -8px 0 -8px;
+
+    .button {
+      flex: 1;
+      margin: 0 8px;
+    }
+  }
+
+  .input-field {
+    &:not(:last-child) {
+      margin-bottom: 23px;
+    }
+  }
+}

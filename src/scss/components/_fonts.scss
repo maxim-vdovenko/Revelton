@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'HarmoniaSansProCyr';
+  src: local('HarmoniaSansProCyr-Regular'),
+    url('../../fonts/HarmoniaSansProCyr-Regular.eot?') format('eot'), 
+    url('../../fonts/HarmoniaSansProCyr-Regular.woff') format('woff'), 
+    url('../../fonts/HarmoniaSansProCyr-Regular.ttf') format('truetype'),
+    url('../../fonts/HarmoniaSansProCyr-Regular.svg#HarmoniaSansProCyr-Regular') format('svg');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'HarmoniaSansProCyr';
+  src: local('HarmoniaSansProCyr-Bold'),
+    url('../../fonts/HarmoniaSansProCyr-Bold.eot?') format('eot'), 
+    url('../../fonts/HarmoniaSansProCyr-Bold.woff') format('woff'), 
+    url('../../fonts/HarmoniaSansProCyr-Bold.ttf') format('truetype'),
+    url('../../fonts/HarmoniaSansProCyr-Bold.svg#HarmoniaSansProCyr-Bold') format('svg');
+  font-weight: 700;
+  font-style: normal;
+}
