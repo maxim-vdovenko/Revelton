@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 import Header from '../components/Header';
 import StepBar from '../components/StepBar';
+import Order from '../components/Order';
 
 const StepGuestDetails = () => {
   const [quantity, setQuantity] = useState(1);
@@ -16,8 +17,6 @@ const StepGuestDetails = () => {
 
   let [guestData, setGuestData] = useState(guests);
 
-
-
   return (
     <>
       <Header />
@@ -29,30 +28,29 @@ const StepGuestDetails = () => {
 
           <div className="step__container">
 
-            <div className="step__title">
+            <div className="titleBlock">
               <h2>Guest Details</h2>
               <p>This information is collected for your safety and it is legally required by local law</p>
             </div>
 
-
-            <div className="step__guest">
+            <div className="guestBlock">
 
               {guestData.map((element, index) => {
                 if (quantity > index) {
                   return (
-                    <div className="step__guest-block" key={'guest-' + index}>
+                    <div className="guestBlock__container" key={'guest-' + index}>
                   
-                      <div className="step__guest-box">
-                        <span className="step__guest-title">{element.title}</span>
-                        <span className="step__guest-name">{element.name}</span>
+                      <div className="guestBlock__box">
+                        <span className="guestBlock__title">{element.title}</span>
+                        <span className="guestBlock__name">{element.name}</span>
                       </div>
 
-                      <div className="step__guest-box">
+                      <div className="guestBlock__box">
                         {(index ? <div className="icon icon--delete" onClick={() => {
 
-// const qt = guestsDelete;
-// qt.push(index)
-// setQuestsDelete(qt)
+                          // const qt = guestsDelete;
+                          // qt.push(index)
+                          // setQuestsDelete(qt)
 
                         }}/> : false)}
                         <div className="icon icon--edit" />
@@ -64,9 +62,9 @@ const StepGuestDetails = () => {
               })}
 
 
-              <div className="step__guest-add">
+              <div className="guestBlock__add">
 
-                <div className="step__guest-addBox">
+                <div className="guestBlock__addBox">
                   <span className={`button button--quaternary ${quantity >= guestData.length ? 'button--notActive' : ''}`} onClick={() => {
                     if (quantity < guestData.length) {
                       setQuantity(quantity + 1);
@@ -74,7 +72,7 @@ const StepGuestDetails = () => {
                   }}>+ add guest</span>
                 </div>
 
-                <div className="step__guest-addBox">
+                <div className="guestBlock__addBox">
 
                   <div className="peopleIcons">
                     {guestData.map((element, index) => {
@@ -88,39 +86,24 @@ const StepGuestDetails = () => {
 
             </div>
 
-    
-             {console.log('guestData - ', guestsDelete)}
-            
-            <div className="step__order">
-              <div className="step__title"><h2>Your order</h2></div>
-              <div className="step__order-cont">
-
-                <span className="step__order-title">Main Guest</span>
-
-                <div className="step__order-contWrapper">
-                  <div className="step__order-box">
-                    <p>€ 10.00 x 3 night x 1 guest</p>
-                    <p>€ 30.00</p>
-                  </div>
-
-                  <div className="step__order-box">
-                    <p>VAT included</p>
-                    <p>€ 6.3</p>
-                  </div>
-
-                  <div className="step__order-box">
-                    <b>Total to pay</b>
-                    <b>€ 30</b>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-  
-
-           
-          
+            <Order 
+              title='Your order' 
+              data={[
+                {
+                  info: 'Main Guest',
+                  title: '€ 10.00 x 3 night x 1 guest',
+                  value: '€ 30.00'
+                },
+                {
+                  title: 'VAT included',
+                  value: '€ 6.3'
+                },
+                {
+                  title: 'Total to pay',
+                  value: '€ 30'
+                }
+              ]}
+            />
 
             <div className="step__button">
               <NavLink className="button button--tertiary" to="/step-contact-information">back</NavLink>

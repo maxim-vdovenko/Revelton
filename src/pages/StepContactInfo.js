@@ -1,10 +1,18 @@
 import React from 'react';
+import Select from 'react-select'
 import { NavLink } from 'react-router-dom';
 
 import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 
 const StepContactInfo = () => {
+
+  const options = [
+    { value: 'chocolate', label: 'Chocolate' },
+    { value: 'strawberry', label: 'Strawberry' },
+    { value: 'vanilla', label: 'Vanilla' }
+  ]
+
   return (
     <>
       <Header />
@@ -16,7 +24,7 @@ const StepContactInfo = () => {
 
           <div className="step__container">
 
-            <div className="step__title">
+            <div className="titleBlock">
               <h2>Contact Information</h2>
               <p>Enter the details of the main guest</p>
             </div>
@@ -58,14 +66,26 @@ const StepContactInfo = () => {
               <div className="input-field">
                 <span className="input-field__title">Citizenship<sup>*</sup></span>
                 <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="Country" />
-                  <div className="input-field__clean" />
+
+                  <Select 
+                    // defaultMenuIsOpen
+                    // openOnFocus={true}
+                    // autofocus={true}
+                    // menuIsOpen
+                    className="input-field__select" 
+                    classNamePrefix="input-field"
+                    placeholder="Country" 
+                    options={options} 
+                  />
+
+                  <div className="input-field__clean input-field__clean--select" />
+                
                 </div>
               </div> 
 
             </div>
 
-            <div className="step__subTitle">
+            <div className="subTitleBlock">
               <h3>Place of Residence</h3>
             </div>
 
@@ -90,14 +110,26 @@ const StepContactInfo = () => {
               <div className="input-field">
                 <span className="input-field__title">Country<sup>*</sup></span>
                 <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="Country" />
-                  <div className="input-field__clean" />
+
+                  <Select 
+                    // defaultMenuIsOpen
+                    // openOnFocus={true}
+                    // autofocus={true}
+                    // menuIsOpen
+                    className="input-field__select" 
+                    classNamePrefix="input-field"
+                    placeholder="Country" 
+                    options={options} 
+                  />
+
+                  <div className="input-field__clean input-field__clean--select" />
+                  
                 </div>
               </div> 
 
             </div>
 
-            <div className="step__subTitle">
+            <div className="subTitleBlock">
               <h3>Type of trip</h3>
               <p>Choose all that apply</p>
             </div>
@@ -111,9 +143,9 @@ const StepContactInfo = () => {
               <span className="button button--quaternary">other</span>
             </div>
 
-            <div className="step__subTitle">
+            <div className="subTitleBlock">
               <h3>Rules and agreements</h3>
-              <span className="step__agreements">By proceeding with the check-in, you agree to our <NavLink to="/">Terms of Use</NavLink>, <NavLink to="/">Privacy Policy</NavLink> and <NavLink to="/">House Rules</NavLink></span>
+              <span className="subTitleBlock__agreements">By proceeding with the check-in, you agree to our <NavLink to="/">Terms of Use</NavLink>, <NavLink to="/">Privacy Policy</NavLink> and <NavLink to="/">House Rules</NavLink></span>
             </div>
 
             <div className="step__button">

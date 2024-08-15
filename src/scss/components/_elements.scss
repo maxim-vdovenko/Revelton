@@ -186,6 +186,64 @@
   }
 }
 
+.titleBlock {
+  @include block();
+
+  > h2, > h3 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 35px;
+  }
+
+  > p {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 23px;
+    color: $color_gray_2;
+  }
+}
+
+.subTitleBlock {
+  @include block();
+  margin: 39px 0 17px 0;
+
+  > h2, > h3 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  > p {
+    margin-top: 4px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_gray_2;
+  }
+
+  &__agreements {
+    @include block(center);
+    margin-top: 17px;
+    font-size: 18px;
+    line-height: 23px;
+    color: $color_gray_2;
+
+    a {
+      font-size: inherit;
+      line-height: inherit;
+      color: $color_blue;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
 .language {
   $lan: &;
   $lanTimeOpen: .1s;
@@ -281,6 +339,7 @@
 }
 
 .input-field {
+  $input: &;
   @include block();
 
   &__title {
@@ -319,6 +378,10 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    &:focus {
+      border-color: $color_green;
+    }
   }
 
   &__clean {
@@ -331,6 +394,225 @@
     background-size: 11px auto;
     cursor: pointer;
     user-select: none;
+
+    &--select {
+      right: 21px;
+    }
+  }
+
+  &__select {
+    #{$input}__control {
+      border: 1px solid $color_gray;
+      box-shadow: none;
+      border-radius: 8px;
+      min-height: 36px;
+
+      &--menu-is-open {
+        border-color: $color_green !important;
+
+        #{$input}__indicator {
+          transform: rotate(180deg);
+        }
+      }
+
+      &--is-focused {
+        border-color: $color_green !important;
+      }
+
+      &:hover {
+        border-color: $color_gray;
+      }
+    }
+
+    #{$input}__value-container {
+      padding: 0 8px;
+      height: 100%;
+      cursor: text;
+    }
+
+    #{$input}__placeholder {
+      font-size: 18px;
+      line-height: 23px;
+      color: #ADADAD;
+      margin: 0;
+    }
+
+    #{$input}__single-value {
+      font-size: 18px;
+      line-height: 23px;
+      color: $color_main;
+    }
+
+    #{$input}__input-container {
+      margin: 0 !important;
+    }
+
+    #{$input}__input {  
+      font-size: 18px;
+      line-height: 23px;
+      color: $color_main !important;
+    }
+
+    #{$input}__indicators {
+      width: 22px;
+      cursor: pointer;
+    }
+
+    #{$input}__indicator {
+      width: 12px;
+      height: 7px;
+      padding: 0;
+      background: url('../../images/arrow-dropdown-thin-dark.svg') center no-repeat;
+      background-size: contain;
+      transition: transform .2s ease-in-out;
+
+      svg {
+        display: none;
+      }
+    }
+
+    #{$input}__indicator-separator {
+      display: none;
+    }
+
+    #{$input}__menu {
+      border-radius: 8px;
+      background-color: #fff;
+      border: 1px solid $color_gray;
+      overflow: hidden;
+      box-shadow: none;
+    
+      &-list {
+        padding: 0;
+      }
+    }
+
+    #{$input}__option {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 18px;
+      line-height: 23px;
+      padding: 4px 8px;
+      color: $color_main;
+      cursor: pointer !important;
+
+      &:active {
+        background-color: rgba(186, 203, 209, 0.2);
+      }
+
+      &--is-focused {
+        background-color: rgba(186, 203, 209, 0.2);
+      }
+
+      &--is-selected {
+        font-weight: 700;
+        background-color: rgba(186, 203, 209, 0.2);
+        box-shadow: 2px 0 0 0 $color_green inset;
+      }
+    }
+  }
+}
+
+.detailsButt {
+  @include inline_flex();
+  align-items: center;
+  min-height: 20px;
+  font-size: 14px;
+  line-height: 18px;
+  color: $color_blue;
+  cursor: pointer;
+  user-select: none;
+
+  &:after {
+    @include block();
+    width: 11px;
+    height: 6px;
+    margin-left: 11px;
+    content: '';
+    background: url('../../images/arrow-dropdown-blue.svg') center no-repeat;
+    background-size: contain;
+    transition: transform .15s ease-in-out;
+  }
+
+  &.active {
+    &:after {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.orderBlock {
+  $order: &;
+  @include block();
+  margin: 38px 0 -10px 0;
+
+  &__title {
+    @include block();
+
+    h2, h3 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 35px;
+    }
+  }
+
+  &__cont {
+    @include block();
+    padding: 35px 24px 27px 24px;
+    margin-top: 10px;
+    background-color: rgba(186, 203, 209, 0.2);
+  }
+
+  &__contWrapper {
+    @include block();
+  }
+
+  &__box {
+    @include flex();
+    align-items: flex-end;
+    justify-content: space-between;
+
+    &:not(:last-child, :first-child) {
+      padding-top: 26px;
+    }
+
+    &:not(:last-child) {
+      padding-bottom: 4px;
+      border-bottom: 1px solid $color_gray;
+    }
+
+    &:last-child {
+      padding-top: 8px;
+      
+      b:last-child {
+        top: 4px;
+        font-size: 28px;
+        line-height: 36px;
+      }
+    }
+
+    p, b {
+      font-size: 18px;
+      line-height: 23px;
+
+      &:last-child {
+        padding-left: 15px;
+      }
+    }
+
+    b {
+      font-weight: 700;
+    }
+
+    span {
+      @include block();
+      margin: -8px 0 6px 0;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray_2;
+    }
   }
 }
 

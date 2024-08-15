@@ -13,23 +13,19 @@ const StepCompleted = ({stepBar}) => {
 
           <div className="step__container">
 
-            <div className="step__checkInCompleted" />
+            <div className="step__checkIcon" />
 
-            <div className="step__title">
+            <div className="titleBlock">
               <h2>Check-in completed</h2>
               <p>All checked in and ready to go! Your stay awaits</p>
             </div>
 
-    
+            <div className="step__info">
+              <h3>What's next</h3>
+              <p>Access your personalized Guest portal to discover all the details about your apartment, including its location, access instructions, Wi-Fi password, and additional amenities</p>
+            </div>
 
-          
-
-  
-
-           
-          
-
-            <div className="step__button">
+            <div className="step__button step__button--narrow">
               <NavLink className="button" to="/">Enter Guest Portal</NavLink>
             </div>
             
