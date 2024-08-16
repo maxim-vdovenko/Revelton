@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useInsertionEffect } from 'react';
 
 const StepBar = ({barPrev, barCurrent}) => {
   const [width, setWidth] = useState(barPrev);
@@ -14,9 +14,17 @@ const StepBar = ({barPrev, barCurrent}) => {
 
   useEffect(() => {
 
+    console.log('useEffect')
+
     // console.log('useEffect - ', barPrev + ' - ' + barCurrent)
 
-    setWidth(barPrev)
+    setWidth(barCurrent)
+  }, []);
+
+  useInsertionEffect(() => {
+    
+    // setWidth(barPrev)
+    console.log('useInsertionEffect')
   });
 
 

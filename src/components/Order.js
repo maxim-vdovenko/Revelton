@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 const Order = ({...props}) => {
+  const id = useId();
+
   return (
     <div className="orderBlock">
       <div className="orderBlock__title"><h2>{props.title}</h2></div>
@@ -10,7 +12,7 @@ const Order = ({...props}) => {
           <div className="orderBlock__contWrapper">
             {
               props.data.map((element, index) => {return (
-                <div className="orderBlock__box">
+                <div className="orderBlock__box" key={`order-${index}-${id}`}>
                   {props.data.length - 1 !== index ?
                     <>
                       <p>{element.info ? <span>{element.info}</span> : ''}{element.title}</p>

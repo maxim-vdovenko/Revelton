@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useId, useState, useEffect, useRef } from 'react';
 
 const Language = () => {
+  const id = useId();
   const rootEl = useRef(null);
   const [active, setActive] = useState(false);
   const [currentName, setCurrentName] = useState('EN');
@@ -20,7 +21,7 @@ const Language = () => {
           return <li className={currentName === element ? 'active' : ''} onClick={() => {
             setCurrentName(element);
             setActive(false);
-          }} key={'language-' + element}><span>{element}</span></li>
+          }} key={`language-${index}-${id}`}><span>{element}</span></li>
         })}
       </ul>
     </div>

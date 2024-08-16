@@ -5,10 +5,12 @@ import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 import Order from '../components/Order';
 
-const StepGuestDetails = () => {
+const StepGuestDetails = ({...prors}) => {
   const [quantity, setQuantity] = useState(1);
   const [guestsDelete, setQuestsDelete] = useState([]);
 
+  console.log('StepGuestDetails - ', prors);
+  
   let guests = [
     {title: 'Main Guest', name: 'Name Surname'},
     {title: 'Guest 2', name: 'Name Surname'},
