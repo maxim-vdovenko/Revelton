@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+import Main from './pages/Main';
 import StepContactInfo from './pages/StepContactInfo';
 import StepGuestDetails from './pages/StepGuestDetails';
 import StepExtraServices from './pages/StepExtraServices';
@@ -17,6 +18,7 @@ const App = () => {
         <Router>
 
           <Routes>
+            <Route path="/" element={<Main />} />
             <Route path="/step-contact-information" element={<StepContactInfo />} />
             <Route path="/step-guest-details" element={<StepGuestDetails />} />
             <Route path="/step-extra-services" element={<StepExtraServices />} />

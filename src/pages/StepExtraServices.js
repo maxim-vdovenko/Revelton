@@ -13,7 +13,7 @@ const StepExtraServices = () => {
 
   return (
     <>
-      <Header />
+      <Header classPrefix={'header--narrow'} />
       
       <section className="step">
         <div className="container">

@@ -1,0 +1,8 @@
+.home {
+  @include block();
+
+  #{$cont} {
+    background-color: #ccc;
+    min-height: 200px;
+  }
+}

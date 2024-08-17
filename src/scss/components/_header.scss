@@ -5,19 +5,152 @@
   border-bottom: 1px solid #E7EBEB;
   z-index: 1;
 
+  #{$cont} {
+    max-width: 1450px;
+  }
+
   .row {
+    
     align-items: center;
+    justify-content: space-between;
     min-height: 72px;
     padding: 0 9px;
-
+    flex: auto;
     // @media (max-width: $screen_md) {
     //   min-height: 37px;
     // }
   }
 
   .col {
+    flex-direction: row;
+    align-items: center;
+
+    flex: auto;
+    // @include b();
+
+    &:first-child {
+      max-width: 159px;
+    }
+
     &:last-child {
-      align-items: flex-end;
+      justify-content: flex-end;
+      max-width: auto;
+    }
+  }
+
+  &__menu {
+    @include flex();
+    margin: 0 32px 0 90px;
+
+    li {
+      @include inline_block();
+
+      &:not(:last-child) {
+        margin-right: 40px;
+      }
+    }
+
+    a {
+      font-size: 14px;
+      line-height: 18px;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__info {
+    @include flex();
+    margin-right: 30px;
+    
+    &-box {
+      @include flex();
+      flex-direction: column;
+
+      &:not(:last-child) {
+        margin-right: 30px;
+      }
+
+      p {
+        font-size: 12px;
+        line-height: 16px;
+  
+        b {
+          font-weight: 700;
+          font-size: 12px;
+          line-height: 16px;
+        }
+      }
+    }
+  }
+
+  &__nav {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    margin-left: 19px;
+    cursor: pointer;
+    user-select: none;
+    z-index: 1002;
+
+    @media (max-width: $screen_md) {
+      @include flex();
+    }
+
+    span {
+      $timeAnimation: .25s;
+      @include block();
+      width: 23px;
+      height: 1px;
+      margin: 3.5px 0;
+      transition: transform $timeAnimation ease-in-out, 
+                  opacity $timeAnimation ease-in-out;
+
+      &:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background-color: $color_main;
+        border-radius: 10px;
+        transition: transform $timeAnimation ease-in-out, 
+                    background-color $timeAnimation ease-in-out;
+      }
+    }
+
+    &.active {
+      span {
+        &:before {
+          background-color: $color_white;
+        }
+
+        &:nth-child(1) {
+          transform: translateY(8px);
+
+          &:before {
+            transform: rotate(45deg);
+          }
+        }
+
+        &:nth-child(2) {
+          opacity: 0;
+        }
+
+        &:nth-child(3) {
+          transform: translateY(-8px);
+
+          &:before {
+            transform: rotate(-45deg);
+          }
+        }
+      }
     }
   }
 

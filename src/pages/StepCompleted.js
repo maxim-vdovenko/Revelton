@@ -6,7 +6,7 @@ import Header from '../components/Header';
 const StepCompleted = ({stepBar}) => {
   return (
     <>
-      <Header />
+      <Header classPrefix={'header--narrow'} />
       
       <section className="step">
         <div className="container">
