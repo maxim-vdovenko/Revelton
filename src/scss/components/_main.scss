@@ -46,6 +46,10 @@ h1, h2, h3, h4, h5, h6, p, form {
   @include flex();
   flex-direction: column;
   min-height: 100%;
+
+  &.pageHome {
+    background-color: $color_white;
+  }
 }
 
 .row {

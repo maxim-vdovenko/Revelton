@@ -25,7 +25,7 @@
     box-shadow: 3px 1px 10px 1px rgba(234, 112, 111, .3);
   }
 
-  &:active {
+  &:active, &.active {
     background-color: $color_red_dark;
     box-shadow: none;
   }
@@ -58,7 +58,7 @@
       box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .3);
     }
   
-    &:active {
+    &:active, &.active {
       background-color: $color_green_dark;
       box-shadow: none;
     }
@@ -77,7 +77,7 @@
       box-shadow: 3px 1px 10px 1px rgba(234, 112, 111, .3);
     }
   
-    &:active {
+    &:active, &.active {
       background-color: $color_red_light;
       box-shadow: none;
     }
@@ -96,13 +96,89 @@
       box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .3);
     }
   
-    &:active {
+    &:active, &.active {
       background-color: $color_green_light;
       box-shadow: none;
     }
 
     &#{$butt}--notActive {
       border: none !important;
+    }
+  }
+
+  &--disabled {
+    background-color: $color_gray_light !important;
+    color: $color_gray !important;
+    box-shadow: none !important;
+    cursor: auto;
+  }
+}
+
+.checkButton {
+  @include inline_block();
+
+  input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+
+    & + label {
+      $butt: &;
+      $time: .1s;
+      @include inline_flex();
+      height: 36px;
+      padding: 0 37px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_white;
+      border: none;
+      border-radius: 8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      background-color: $color_red;
+      background-repeat: no-repeat;
+      transition: background-color $time ease-in-out,
+                  border-color $time ease-in-out,
+                  box-shadow $time ease-in-out,
+                  color $time ease-in-out;
+
+      &:hover {
+        box-shadow: 3px 1px 10px 1px rgba(234, 112, 111, .3);
+      }      
+    }
+
+    &:checked {
+      & + label {
+        background-color: $color_red_dark;
+        box-shadow: none;
+      }
+    }
+  }
+
+  &--quaternary {
+    input {
+      & + label {
+        background-color: $color_white;
+        border: 1px solid $color_green;
+        color: $color_green;
+  
+        &:hover {
+          box-shadow: 3px 1px 10px 1px rgba(0, 195, 182, .3);
+        }
+      }
+
+      &:checked {
+        & + label {
+          background-color: $color_green_light;
+          box-shadow: none;
+        }
+      }
     }
   }
 }
@@ -615,6 +691,81 @@
     }
   }
 }
+
+
+.radioButton {
+  @include block();
+
+  input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+
+    & + label {
+      @include inline_block();
+      min-height: 18px;
+      padding: 2px 0 0 30px;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 14px;
+      color: #050505;
+      cursor: pointer;
+      user-select: none;
+
+      &:before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 16px;
+        height: 16px;
+        background-color: #fff;
+        border: 1px solid #B5B5B5;
+        border-radius: 4px;
+        content: '';
+      }
+
+      &:after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 16px;
+        height: 16px;
+        content: '';
+        opacity: 0;
+      }
+    }
+
+    &:checked {
+      & + label {
+        &:after {
+          opacity: 1;
+        }
+
+        &:before {
+          background-color: $color_blue;
+          border: 1px solid $color_blue;
+        }
+      }
+    }
+  }
+
+  a {
+    @include inline_block();
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    color: #8C93E7;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 
 // .checkBox {
 //   @include block();

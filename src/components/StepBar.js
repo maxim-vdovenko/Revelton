@@ -14,7 +14,7 @@ const StepBar = ({barPrev, barCurrent}) => {
 
   useEffect(() => {
 
-    console.log('useEffect')
+   // console.log('useEffect')
 
     // console.log('useEffect - ', barPrev + ' - ' + barCurrent)
 
@@ -24,7 +24,7 @@ const StepBar = ({barPrev, barCurrent}) => {
   useInsertionEffect(() => {
     
     // setWidth(barPrev)
-    console.log('useInsertionEffect')
+    // console.log('useInsertionEffect')
   });
 
 

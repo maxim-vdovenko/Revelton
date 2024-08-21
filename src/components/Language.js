@@ -1,4 +1,4 @@
-import React, { useId, useState, useEffect, useRef } from 'react';
+import { useId, useState, useEffect, useRef } from 'react';
 
 const Language = () => {
   const id = useId();

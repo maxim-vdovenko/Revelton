@@ -9,7 +9,7 @@ const StepGuestDetails = ({...prors}) => {
   const [quantity, setQuantity] = useState(1);
   const [guestsDelete, setQuestsDelete] = useState([]);
 
-  console.log('StepGuestDetails - ', prors);
+  // console.log('StepGuestDetails - ', prors);
   
   let guests = [
     {title: 'Main Guest', name: 'Name Surname'},

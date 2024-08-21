@@ -1,17 +1,19 @@
-import React from 'react';
+import { useId, useState, useEffect } from 'react';
 import Select from 'react-select'
 import { NavLink } from 'react-router-dom';
+import { Field } from '../components/Fields';
 
 import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 
 const StepContactInfo = () => {
-
+  const id = useId();
   const options = [
     { value: 'chocolate', label: 'Chocolate' },
     { value: 'strawberry', label: 'Strawberry' },
     { value: 'vanilla', label: 'Vanilla' }
-  ]
+  ];
+  const typeTrip = ['business', 'holiday', 'staycation', 'remote work', 'family visit', 'other'];
 
   return (
     <>
@@ -31,13 +33,13 @@ const StepContactInfo = () => {
 
             <div className="step__field step__field--first">
 
-              <div className="input-field">
-                <span className="input-field__title">Name<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="First name" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'Name'}
+                required={true}
+                mask={'____'}
+                replacement={{ _: /\d/ }}
+                placeholder={'First name'}
+              />
 
               <div className="input-field">
                 <span className="input-field__title">Surname<sup>*</sup></span>
@@ -47,13 +49,13 @@ const StepContactInfo = () => {
                 </div>
               </div> 
 
-              <div className="input-field">
-                <span className="input-field__title">Phone number<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="+0 000 000 00 00" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'Phone number'}
+                required={true}
+                mask={'+38 (___) ___-__-__'}
+                replacement={{ _: /\d/ }}
+                placeholder={'First name'}
+              />
 
               <div className="input-field">
                 <span className="input-field__title">Date of birth<sup>*</sup></span>
@@ -135,12 +137,15 @@ const StepContactInfo = () => {
             </div>
 
             <div className="step__type">
-              <span className="button button--quaternary">business</span>
-              <span className="button button--quaternary">holiday</span>
-              <span className="button button--quaternary">staycation</span>
-              <span className="button button--quaternary">remote work</span>
-              <span className="button button--quaternary">family visit</span>
-              <span className="button button--quaternary">other</span>
+
+              {(typeTrip && typeTrip.length) ? typeTrip.map((element, index) => {
+                const idKey = `type-check-${index}-${id}`;
+                return <div className="checkButton checkButton--quaternary" key={idKey}>
+                   <input type="checkbox" id={idKey} />
+                   <label htmlFor={idKey}>{element}</label>
+                 </div>
+              }): false}
+
             </div>
 
             <div className="subTitleBlock">
@@ -149,7 +154,7 @@ const StepContactInfo = () => {
             </div>
 
             <div className="step__button">
-              <NavLink className="button" to="/step-guest-details">next</NavLink>
+              <NavLink className="button button--disabled" to="/step-guest-details">next</NavLink>
             </div>
             
           </div>
