@@ -483,10 +483,14 @@
     background-size: 11px auto;
     cursor: pointer;
     user-select: none;
+  }
 
-    &--select {
-      right: 21px;
-    }
+  &__error {
+    @include block();
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    color: $color_red;
   }
 
   &__select {
@@ -501,6 +505,10 @@
 
         #{$input}__indicator {
           transform: rotate(180deg);
+        }
+
+        #{$input}__clear-indicator {
+          left: 1px;
         }
       }
 
@@ -543,17 +551,34 @@
     }
 
     #{$input}__indicators {
-      width: 22px;
-      cursor: pointer;
+      width: auto;
     }
 
-    #{$input}__indicator {
-      width: 12px;
-      height: 7px;
+    #{$input}__clear-indicator {
+      position: relative;
+      width: 28px;
+      height: 32px;
       padding: 0;
+      background: url('../../images/close-dark.svg') center no-repeat;
+      background-size: 11px auto;
+      cursor: pointer;
+      user-select: none;
+
+      svg {
+        display: none;
+      }
+    }
+
+    #{$input}__dropdown-indicator {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      margin-right: 10px;
       background: url('../../images/arrow-dropdown-thin-dark.svg') center no-repeat;
-      background-size: contain;
+      background-size: 11px auto;
+      user-select: none;
       transition: transform .2s ease-in-out;
+      cursor: pointer;
 
       svg {
         display: none;
@@ -599,6 +624,16 @@
         background-color: rgba(186, 203, 209, 0.2);
         box-shadow: 2px 0 0 0 $color_green inset;
       }
+    }
+  }
+
+  &.error {
+    #{$input}__title {
+      color: $color_red;
+    }
+
+    #{$input}__value {
+      border-color: $color_red;
     }
   }
 }

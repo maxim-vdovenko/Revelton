@@ -1,13 +1,13 @@
 import { useId, useState, useEffect } from 'react';
-import Select from 'react-select'
 import axios from 'axios';
 import { NavLink } from 'react-router-dom';
-import { Field } from '../components/Fields';
+import { Field, SelectField } from '../components/Fields';
 
 import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 
-const StepContactInfo = () => {
+const StepContactInfo = ({...props}) => {
+  const server = props.props;
   const id = useId();
   const options = [
     { value: 'chocolate', label: 'Chocolate' },
@@ -16,8 +16,11 @@ const StepContactInfo = () => {
   ];
   const typeTrip = ['business', 'holiday', 'staycation', 'remote work', 'family visit', 'other'];
 
+  const [nextActive, setNextActive] = useState(true);
 
-  const server = 'http://161.35.202.30:7070/api/v1/'
+
+
+
   const url = server + '/hotel/products/';
 
   useEffect(() => {
@@ -35,21 +38,34 @@ const StepContactInfo = () => {
     // });
 
 
-    axios({
-      method: 'post',
-      url: url,
-      data: {
-        hotelName: 'ReveltonStudiosPrague1',
-      }
-    }).then(function (response) {
-      console.log(response);
-    })
-    .catch(function (error) {
-      console.log(error);
-    });
+    // axios({
+    //   method: 'post',
+    //   url: url,
+    //   data: {
+    //     hotelName: 'ReveltonStudiosPrague1',
+    //   }
+    // }).then(function (response) {
+    //   console.log(response);
+    // })
+    // .catch(function (error) {
+    //   console.log(error);
+    // });
+
+    // api();
 
 
   }, [])
+
+
+  const api = async () => {
+    // const answer = await axios.get(props.domain + `/public-api-get-exchange?pair=${pair}`);
+    const docs = await axios(server + `/v3/api-docs`);
+    console.log(docs)
+
+    // if (answer.status === 200) {
+
+    // }
+  }
 
 
 
@@ -76,52 +92,39 @@ const StepContactInfo = () => {
               <Field 
                 title={'Name'}
                 required={true}
+                mask={false}
                 placeholder={'First name'}
               />
 
-              <div className="input-field">
-                <span className="input-field__title">Surname<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="Second name" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'Surname'}
+                required={true}
+                mask={false}
+                placeholder={'Second name'}
+              />
 
-              {/* <Field 
+              <Field 
                 title={'Phone number'}
                 required={true}
-                mask={'+38 (___) ___-__-__'}
+                mask={'+1 (___) ___ __ __'}
                 replacement={{ _: /\d/ }}
-                placeholder={'First name'}
-              /> */}
+                placeholder={'+0 000 000 00 00'}
+              />
 
-              <div className="input-field">
-                <span className="input-field__title">Date of birth<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="00/00/0000" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'Date of birth'}
+                required={true}
+                mask={'dd/mm/yyyy'}
+                replacement={{ d: /\d/, m: /\d/, y: /\d/ }}
+                placeholder={'00/00/0000'}
+              />
 
-              <div className="input-field">
-                <span className="input-field__title">Citizenship<sup>*</sup></span>
-                <div className="input-field__block">
-
-                  <Select 
-                    // defaultMenuIsOpen
-                    // openOnFocus={true}
-                    // autofocus={true}
-                    // menuIsOpen
-                    className="input-field__select" 
-                    classNamePrefix="input-field"
-                    placeholder="Country" 
-                    options={options} 
-                  />
-
-                  <div className="input-field__clean input-field__clean--select" />
-                
-                </div>
-              </div> 
+              <SelectField 
+                title={'Citizenship'}
+                required={true}
+                placeholder={'Country'}
+                options={options} 
+              />
 
             </div>
 
@@ -131,41 +134,26 @@ const StepContactInfo = () => {
 
             <div className="step__field">
 
-              <div className="input-field">
-                <span className="input-field__title">Address<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="Street, building" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'Address'}
+                required={true}
+                mask={false}
+                placeholder={'Street, building'}
+              />
 
-              <div className="input-field">
-                <span className="input-field__title">City<sup>*</sup></span>
-                <div className="input-field__block">
-                  <input className="input-field__value" type="text" placeholder="City" />
-                  <div className="input-field__clean" />
-                </div>
-              </div> 
+              <Field 
+                title={'City'}
+                required={true}
+                mask={false}
+                placeholder={'City '}
+              />
 
-              <div className="input-field">
-                <span className="input-field__title">Country<sup>*</sup></span>
-                <div className="input-field__block">
-
-                  <Select 
-                    // defaultMenuIsOpen
-                    // openOnFocus={true}
-                    // autofocus={true}
-                    // menuIsOpen
-                    className="input-field__select" 
-                    classNamePrefix="input-field"
-                    placeholder="Country" 
-                    options={options} 
-                  />
-
-                  <div className="input-field__clean input-field__clean--select" />
-                  
-                </div>
-              </div> 
+              <SelectField 
+                title={'Country'}
+                required={true}
+                placeholder={'Country'}
+                options={options} 
+              />
 
             </div>
 
@@ -190,9 +178,12 @@ const StepContactInfo = () => {
               <h3>Rules and agreements</h3>
               <span className="subTitleBlock__agreements">By proceeding with the check-in, you agree to our <NavLink to="/">Terms of Use</NavLink>, <NavLink to="/">Privacy Policy</NavLink> and <NavLink to="/">House Rules</NavLink></span>
             </div>
-
+            
             <div className="step__button">
-              <NavLink className="button button--disabled" to="/step-guest-details">next</NavLink>
+              {nextActive ? 
+                <NavLink className="button" to="/step-guest-details">next</NavLink>
+              : <span className="button button--disabled">next</span>
+              }
             </div>
             
           </div>

@@ -8,6 +8,7 @@ import StepExtraServices from './pages/StepExtraServices';
 import StepCompleted from './pages/StepCompleted';
 
 const App = () => {
+  const server = 'http://161.35.202.30:7070/api/v1';
   const location = useLocation();
   const [homePage, setHomePage] = useState('');
 
@@ -21,10 +22,10 @@ const App = () => {
       
       <Routes>
         <Route path="/" element={<Main />} />
-        <Route path="/step-contact-information" element={<StepContactInfo />} />
-        <Route path="/step-guest-details" element={<StepGuestDetails />} />
-        <Route path="/step-extra-services" element={<StepExtraServices />} />
-        <Route path="/step-completed" element={<StepCompleted />} />
+        <Route path="/step-contact-information" element={<StepContactInfo server={server} />} />
+        <Route path="/step-guest-details" element={<StepGuestDetails server={server} />} />
+        <Route path="/step-extra-services" element={<StepExtraServices server={server} />} />
+        <Route path="/step-completed" element={<StepCompleted server={server} />} />
       </Routes>
 
     </main>
