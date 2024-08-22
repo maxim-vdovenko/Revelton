@@ -6,27 +6,20 @@
   z-index: 1;
 
   #{$cont} {
-    max-width: 1450px;
+    max-width: 1420px;
   }
 
   .row {
-    
     align-items: center;
     justify-content: space-between;
     min-height: 72px;
-    padding: 0 9px;
     flex: auto;
-    // @media (max-width: $screen_md) {
-    //   min-height: 37px;
-    // }
   }
 
   .col {
     flex-direction: row;
     align-items: center;
-
     flex: auto;
-    // @include b();
 
     &:first-child {
       max-width: 159px;
@@ -36,17 +29,35 @@
       justify-content: flex-end;
       max-width: auto;
     }
+
+    .button {
+      @media (max-width: $screen_xl) {
+        display: none;
+      }
+    }
   }
 
   &__menu {
     @include flex();
-    margin: 0 32px 0 90px;
+    margin: 0 34px 0 98px;
+    
+    @media (max-width: $screen_xxl) {
+      margin: 0 30px 0 40px;
+    }
+
+    @media (max-width: $screen_lg) {
+      display: none;
+    }
 
     li {
       @include inline_block();
 
       &:not(:last-child) {
         margin-right: 40px;
+
+        @media (max-width: $screen_xxl) {
+          margin-right: 30px;
+        }
       }
     }
 
@@ -63,7 +74,19 @@
 
   &__info {
     @include flex();
-    margin-right: 30px;
+    margin-right: 57px;
+
+    @media (max-width: $screen_xxl) {
+      margin-right: 30px;
+    }
+
+    @media (max-width: $screen_lg) {
+      margin-right: 48px;
+    }
+
+    @media (max-width: $screen_md) {
+      display: none;
+    }
     
     &-box {
       @include flex();
@@ -71,6 +94,10 @@
 
       &:not(:last-child) {
         margin-right: 30px;
+
+        @media (max-width: $screen_xxl) {
+          margin-right: 20px;
+        }
       }
 
       p {
@@ -98,7 +125,7 @@
     user-select: none;
     z-index: 1002;
 
-    @media (max-width: $screen_md) {
+    @media (max-width: $screen_lg) {
       @include flex();
     }
 
@@ -156,7 +183,11 @@
 
   &--narrow {
     #{$cont} {
-      max-width: 480px;
+      max-width: 468px;
+    }
+
+    .row {
+      padding: 0 9px;
     }
   }
 }

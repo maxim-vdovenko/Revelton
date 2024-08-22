@@ -8,7 +8,7 @@ import StepExtraServices from './pages/StepExtraServices';
 import StepCompleted from './pages/StepCompleted';
 
 const App = () => {
-  let location = useLocation();
+  const location = useLocation();
   const [homePage, setHomePage] = useState('');
 
   useEffect(() => {
