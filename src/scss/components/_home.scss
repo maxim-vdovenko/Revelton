@@ -63,13 +63,13 @@
     }
 
     &-prev {
-      right: 10px;
-      background-image: url('../../images/arrow-slider-right-white.svg');
+      left: 10px;
+      background-image: url('../../images/arrow-slider-left-white.svg');
     }
 
     &-next {
-      left: 10px;
-      background-image: url('../../images/arrow-slider-left-white.svg');
+      right: 10px;
+      background-image: url('../../images/arrow-slider-right-white.svg');
     }
 
     &-block {

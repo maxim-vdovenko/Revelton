@@ -1,5 +1,6 @@
 import { useId, useState, useEffect } from 'react';
 import Select from 'react-select'
+import axios from 'axios';
 import { NavLink } from 'react-router-dom';
 import { Field } from '../components/Fields';
 
@@ -14,6 +15,45 @@ const StepContactInfo = () => {
     { value: 'vanilla', label: 'Vanilla' }
   ];
   const typeTrip = ['business', 'holiday', 'staycation', 'remote work', 'family visit', 'other'];
+
+
+  const server = 'http://161.35.202.30:7070/api/v1/'
+  const url = server + '/hotel/products/';
+
+  useEffect(() => {
+
+    console.log('useEffect ---------------------')
+
+    // axios.post(url, {
+    //   hotelName: 'ReveltonStudiosPrague1',
+    // })
+    // .then(function (response) {
+    //   console.log(response);
+    // })
+    // .catch(function (error) {
+    //   console.log(error);
+    // });
+
+
+    axios({
+      method: 'post',
+      url: url,
+      data: {
+        hotelName: 'ReveltonStudiosPrague1',
+      }
+    }).then(function (response) {
+      console.log(response);
+    })
+    .catch(function (error) {
+      console.log(error);
+    });
+
+
+  }, [])
+
+
+
+
 
   return (
     <>
@@ -36,8 +76,6 @@ const StepContactInfo = () => {
               <Field 
                 title={'Name'}
                 required={true}
-                mask={'____'}
-                replacement={{ _: /\d/ }}
                 placeholder={'First name'}
               />
 
@@ -49,13 +87,13 @@ const StepContactInfo = () => {
                 </div>
               </div> 
 
-              <Field 
+              {/* <Field 
                 title={'Phone number'}
                 required={true}
                 mask={'+38 (___) ___-__-__'}
                 replacement={{ _: /\d/ }}
                 placeholder={'First name'}
-              />
+              /> */}
 
               <div className="input-field">
                 <span className="input-field__title">Date of birth<sup>*</sup></span>

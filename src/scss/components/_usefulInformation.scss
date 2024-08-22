@@ -1,0 +1,150 @@
+.usefulInformation {
+  @include block();
+  margin-top: 55px;
+
+  &__cont {
+    @include flex();
+    margin: 10px -8px 0 -8px;
+  }
+
+  &__block {
+    @include block();
+    width: 33.33%;
+    padding: 0 8px;
+  }
+  
+  &__box {
+    @include block();
+  }
+
+  &__head {
+    @include block();
+    min-height: 109px;
+    margin-bottom: 16px;
+    padding: 6px 49px 8px 8px;
+    border-radius: 8px;
+    border: 1px solid $color_gray_light;
+    background-color: $color_white;
+
+    &:before {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 35px;
+      height: 35px;
+      content: '';
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% auto;
+    }
+
+    &-title {
+      @include block();
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 23px;
+    }
+
+    &-text {
+      @include block();
+      margin-top: 8px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        color: $color_gray_2;
+
+        &:not(:last-child) {
+          margin-bottom: 4px;
+        }
+
+        a {
+          font-size: inherit;
+          line-height: inherit;
+          color: $color_blue;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    &--check {
+      &:before {
+        background-image: url('../../images/check-in-out time-green.svg');
+      }
+    }
+
+    &--parking {
+      &:before {
+        background-image: url('../../images/parking-green.svg');
+      }
+    }
+
+    &--contacts {
+      &:before {
+        top: 8px;
+        background-image: url('../../images/contacts-green.svg');
+      }
+    }
+  }
+
+  &__body {
+    @include block();
+    min-height: 110px;
+    padding: 8px 110px 8px 8px;
+    border-radius: 8px;
+    background-color: $color_green;
+
+    &:before {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 94px;
+      height: 94px;
+      content: '';
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% auto;
+    }
+
+    &-title {
+      @include block();
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 31px;
+      color: $color_white;
+    }
+
+    &-text {
+      @include block();
+      margin-top: 8px;
+
+      p {
+        font-size: 14px;
+        line-height: 18px;
+        color: $color_white;
+      }
+    }
+
+    &--hotel {
+      &:before {
+        background-image: url('../../images/in-hotel-green.svg');
+      }
+    }
+
+    &--city {
+      &:before {
+        background-image: url('../../images/basket-green.svg');
+      }
+    }
+
+    &--situations {
+      &:before {
+        background-image: url('../../images/sos-green.svg');
+      }
+    }
+  }
+}

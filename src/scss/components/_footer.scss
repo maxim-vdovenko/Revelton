@@ -1,3 +1,16 @@
 .footer {
   @include block();
+  background-color: $color_white;
+
+  &__cont {
+    @include flex();
+    align-items: center;
+    min-height: 32px;
+  }
+
+  &__copyright {
+    @include inline_block();
+    font-size: 12px;
+    line-height: 16px;
+  }
 }

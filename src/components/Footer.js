@@ -8,7 +8,9 @@ const Footer = () => {
 
       <div className="container">
 
-        <span className="footer__copyright">© 2024 All rights reserved | Rêvelton Hotels & Apartments</span>
+        <div className="footer__cont">
+          <span className="footer__copyright">© 2024 All rights reserved | Rêvelton Hotels & Apartments</span>
+        </div>
 
       </div>
 

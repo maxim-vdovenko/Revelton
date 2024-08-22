@@ -1,0 +1,121 @@
+.extraServices {
+  $bl: &;
+  @include block();
+  margin-top: 45px;
+
+  &__cont {
+    @include flex();
+    margin: 14px -16px 0 -16px;
+  }
+
+  &__block {
+    @include block();
+    width: 33.33%;
+    padding: 0 16px;
+  }
+
+  &__box {
+    @include block();
+    background-color: $color_white;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px 1px rgba(143, 149, 178, .15);
+  }
+
+  &__img {
+    @include block();
+    height: 133px;
+    user-select: none;
+    z-index: 1;
+
+    img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .button {
+      position: absolute;
+      left: 16px;
+      bottom: -12px;
+    }
+  }
+
+  &__flag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    top: -4px;
+    right: -6px;
+    width: 76px;
+    height: 47px;
+    padding: 3px 8px 6px 8px;
+    background-color: $color_green;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_white;
+
+    &:before {
+      position: absolute;
+      top: 0;
+      left: -11px;
+      width: 12px;
+      height: 100%;
+      content: '';
+      background: url('../../images/flag-green.svg') right -1px center no-repeat;
+      background-size: auto 100%;
+    }
+  }
+
+  &__head {
+    @include flex();
+    justify-content: space-between;
+    min-height: 104px;
+    padding: 23px 16px 10px 16px;
+
+    &-unit {
+      @include flex();
+      flex-direction: column;
+      justify-content: space-between;
+
+      &:last-child {
+        padding-bottom: 5px;
+      }
+    }
+  }
+
+  &__title {
+    @include block();
+    max-width: 180px;
+    font-size: 18px;
+    line-height: 23px;
+  }
+
+  &__more {
+    @include block();
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_blue;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__price {
+    @include block(right);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  &__info {
+    @include block(right);
+    max-width: 92px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_gray_2;
+  }
+}

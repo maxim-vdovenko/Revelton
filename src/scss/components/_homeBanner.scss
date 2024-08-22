@@ -1,0 +1,41 @@
+.homeBanner {
+  @include block();
+  margin-top: 49px;
+
+  &__cont {
+    @include flex();
+    align-items: center;
+    min-height: 77px;
+    border-radius: 8px;
+    padding: 10px 16px;
+    border: 1px solid $color_green;
+    background: url('../../img/home-banner.jpeg') center no-repeat $color_white;
+    background-size: cover;
+    box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
+    overflow: hidden;
+
+    &:before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: '';
+      background: linear-gradient(to right, rgba(255, 255, 250, 1) 0%, rgba(255, 255, 250, 1) 30%, transparent 90%);
+    }
+  }
+
+  &__title {
+    @include inline_block();
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 36px;
+    color: $color_green;
+  }
+
+  .button {
+    height: 32px;
+    padding: 0 24px;
+    margin-left: 54px;
+  }
+}

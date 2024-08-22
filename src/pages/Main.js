@@ -1,18 +1,17 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Scrollbar } from 'swiper/modules';
-import 'swiper/css';
 
 import Header from '../components/Header';
+import Footer from '../components/Footer';
 
-import slider1 from '../img/home-slider/slider.png';
+import SwiperHome from '../components/SwiperHome';
+import Recommendations from '../components/Recommendations';
 
+import imgParking from '../img/extra-services/parking.png';
+import imgBreakfast from '../img/extra-services/breakfast.png';
+import imgAccommodation from '../img/extra-services/pet-accommodation.png';
 
 const Main = () => {
-  const [swiper, setSwiper] = useState(0);
-  const [swiperIndex, setSwiperIndex] = useState('first');
-
   return (
     <>
       <Header />
@@ -25,54 +24,7 @@ const Main = () => {
 
             <div className="home__cont-slider">
 
-              <Swiper
-                className="home__slider"
-                autoHeight={true}
-                navigation={{
-                  prevEl: '.home__slider-prev',
-                  nextEl: '.home__slider-next',
-                }}
-                onSlideChange={() => {
-                  const quantity = swiper.slides.length;
-                  const index = swiper.activeIndex;
-  
-                  if (index === 0) setSwiperIndex('first')
-                  else if (index === quantity - 1) setSwiperIndex('last')
-                  else setSwiperIndex('')
-                }}
-                onSwiper={swip => setSwiper(swip)}
-                effect={'slide'}
-                modules={[Scrollbar]}
-              >
-
-                <SwiperSlide>
-                  <div className="home__slider-block">
-                    <div className="home__slider-cont">
-                      <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-                    </div>
-                  </div>
-                </SwiperSlide>
-
-                <SwiperSlide>
-                  <div className="home__slider-block">
-                    <div className="home__slider-cont">
-                      <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-                    </div>
-                  </div>
-                </SwiperSlide>
-
-                <SwiperSlide>
-                  <div className="home__slider-block">
-                    <div className="home__slider-cont">
-                      <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-                    </div>
-                  </div>
-                </SwiperSlide>
-
-                <div className={`home__slider-prev ${swiperIndex === 'first' ? '' : 'active'}`} onClick={() => swiper.slidePrev()} />
-                <div className={`home__slider-next ${swiperIndex === 'last' ? '' : 'active'}`} onClick={() => swiper.slideNext()} />
-
-              </Swiper>  
+              <SwiperHome />
 
             </div>
 
@@ -149,20 +101,206 @@ const Main = () => {
       </section>
 
 
-
-
       <section className="extraServices">
 
         <div className="container">
+
+          <div className="titleBlock titleBlock--left titleBlock--little"><h2>Extra services</h2></div>
+
+          <div className="extraServices__cont">
+
+            <div className="extraServices__block">
+
+              <div className="extraServices__box">
+                <div className="extraServices__img">
+                  <img src={imgParking} alt="img" />
+                  <span className="extraServices__flag">Popular choice</span>
+                  <span className="button">order</span>
+                </div>
+
+                <div className="extraServices__head">
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__title">Parking</span>
+                    <a className="extraServices__more" href="/">Learn more</a>
+                  </div>
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__price">€5</span>
+                    <span className="extraServices__info">Per 1 parking per night</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="extraServices__block">
+
+              <div className="extraServices__box">
+                <div className="extraServices__img">
+                  <img src={imgBreakfast} alt="img" />
+                  <span className="button">order</span>
+                </div>
+
+                <div className="extraServices__head">
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__title">Breakfast</span>
+                    <a className="extraServices__more" href="/">Learn more</a>
+                  </div>
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__price">€16</span>
+                    <span className="extraServices__info">Per 1 guest per night</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="extraServices__block">
+
+              <div className="extraServices__box">
+                <div className="extraServices__img">
+                  <img src={imgAccommodation} alt="img" />
+                  <span className="button">order</span>
+                </div>
+
+                <div className="extraServices__head">
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__title">Pet accommodation</span>
+                    <a className="extraServices__more" href="/">Learn more</a>
+                  </div>
+                  <div className="extraServices__head-unit">
+                    <span className="extraServices__price">€15</span>
+                    <span className="extraServices__info">Per 1 pet per night</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
 
       </section>
 
 
+      <section className="homeBanner">
+
+        <div className="container">
+
+          <div className="homeBanner__cont">
+            <span className="homeBanner__title">Get rewards with Revelton Loyalty</span>
+            <a className="button button--secondary" href="/">sign up</a>
+          </div>
+
+        </div>
+
+      </section>
 
 
+      <section className="usefulInformation">
 
+        <div className="container">
+
+          <div className="titleBlock titleBlock--left titleBlock--little"><h2>Useful information</h2></div>
+
+          <div className="usefulInformation__cont">
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
+
+                <div className="usefulInformation__head usefulInformation__head--check">
+                  <span className="usefulInformation__head-title">Check-in and check-out time</span>
+                  <div className="usefulInformation__head-text">
+                    <p>Check-in: from 15:00</p>
+                    <p>Check-out: until 11:00</p>
+                  </div>
+                </div>
+
+                <div className="usefulInformation__body usefulInformation__body--hotel">
+                  <span className="usefulInformation__body-title">In the hotel</span>
+                  <div className="usefulInformation__body-text">
+                    <p>Info about cleaning, guest areas, instructions for appliances and more</p>
+                  </div>
+                </div>
+
+              </div>
+              
+            </div>
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
+
+                <div className="usefulInformation__head usefulInformation__head--parking">
+                  <span className="usefulInformation__head-title">Parking</span>
+                  <div className="usefulInformation__head-text">
+                    <p>There is a hotel parking next to the building. Parking lots are limited, please, book a parking space in advance. <a href="/">More details</a></p>
+                  </div>
+                </div>
+
+                <div className="usefulInformation__body usefulInformation__body--city">
+                  <span className="usefulInformation__body-title">In the city</span>
+                  <div className="usefulInformation__body-text">
+                    <p>Groceries, pharmacies, ATM and other places you might need</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
+
+                <div className="usefulInformation__head usefulInformation__head--contacts">
+                  <span className="usefulInformation__head-title">Contacts</span>
+                  <div className="usefulInformation__head-text">
+                    <p><a href="/">WhatsApp</a></p>
+                    <p><a href="/">info@reveltonstudios.cz</a></p>
+                    <p><a href="/">+00 (000) 000-00-00</a></p>
+                  </div>
+                </div>
+
+                <div className="usefulInformation__body usefulInformation__body--situations">
+                  <span className="usefulInformation__body-title">For urgent situations</span>
+                  <div className="usefulInformation__body-text">
+                    <p>Where to find first aid kit and local emergency numbers</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <section className="recommendations">
+
+        <div className="container">
+
+          <div className="titleBlock titleBlock--left titleBlock--little"><h2>Recommendations from Revelton</h2></div>
+
+          <div className="recommendations__cont">
+
+            <Recommendations />
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <Footer />
     </>
   );
 }
