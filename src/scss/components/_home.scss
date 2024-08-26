@@ -6,23 +6,58 @@
     @include flex();
     flex-direction: column;
 
+    @media (max-width: $screen_md) {
+      display: block;
+    }
+
     &-slider {
       position: absolute;
       top: 0;
       left: 0;
       width: 40%;
+
+      @media (max-width: $screen_lg) {
+        width: 50.5%;
+      }
+
+      @media (max-width: $screen_md) {
+        position: relative;
+        display: block;
+        width: 100%;
+        margin-bottom: 16px;
+      }
     }
 
     &-content {
       position: relative;
       margin-left: 40%;
       padding-left: 32px;
+
+      @media (max-width: $screen_lg) {
+        margin-left: 50.5%;
+        padding-left: 24px;
+      }
+
+      @media (max-width: $screen_md) {
+        margin-left: 0;
+        padding-left: 0;
+      }
     }
 
     &-bottom {
       position: relative;
       margin-left: 40%;
       padding: 17px 0 0 32px;
+
+      @media (max-width: $screen_lg) {
+        margin-left: 0;
+        padding: 27px 0 0 0;
+      }
+
+      @media (max-width: $screen_md) {
+        margin-left: 0;
+        padding: 17px 0 0 0;
+      }
     }
   }
 
@@ -84,12 +119,27 @@
       @include block();
       height: 338px;
 
+      @media (max-width: $screen_lg) {
+        height: 240px;
+      }
+
+      @media (max-width: $screen_md) {
+        height: 0;
+        padding-bottom: 75%;
+      }
+
       > img {
         @include block();
         width: 100%;
         height: 100%;
         border-radius: 8px;
         object-fit: cover;
+
+        @media (max-width: $screen_md) {
+          position: absolute;
+          top: 0;
+          left: 0;
+        }
       }
     }
   }
@@ -99,17 +149,45 @@
     align-items: flex-start;
     justify-content: space-between;
 
+    @media (max-width: $screen_lg) {
+      flex-direction: column;
+    }
+
     &-left {
       position: relative;
+      display: block;
       padding-right: 30px;
+
+      @media (max-width: $screen_lg) {
+        order: 1;
+      }
+
+      @media (max-width: $screen_md) {
+        width: 100%;
+      }
     }
 
     &-right {
       position: relative;
+      display: block;
+
+      @media (max-width: $screen_lg) {
+        order: 0;
+        margin-bottom: 16px;
+      }
+
+      @media (max-width: $screen_md) {
+        width: 100%;
+      }
     }
 
     .button {
       padding: 0 38.5px;
+      white-space: nowrap;
+
+      @media (max-width: $screen_md) {
+        width: 100%;
+      }
     }
   }
 
@@ -118,16 +196,36 @@
     max-width: 330px;
     font-size: 18px;
     line-height: 23px;
+
+    @media (max-width: $screen_md) {
+      max-width: none;
+    }
   }
 
   &__time {
     @include flex();
     margin-top: 13px;
 
+    @media (max-width: $screen_lg) {
+      flex-direction: column;
+      margin-top: 5px;
+    }
+
+    @media (max-width: $screen_md) {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 13px;
+    }
+
     &-start {
       @include flex();
       flex-direction: column;
       padding-right: 31px;
+
+      @media (max-width: $screen_lg) {
+        padding-right: 0;
+        margin-bottom: 8px;
+      }
     }
 
     &-end {
@@ -136,6 +234,11 @@
       padding-left: 31px;
       background: url('../../images/arrow-dark.svg') left 0 top 13px no-repeat;
       background-size: 20px auto;
+
+      @media (max-width: $screen_lg) {
+        background: none;
+        padding-left: 0;
+      }
     }
 
     &-value {
@@ -144,6 +247,15 @@
       font-weight: 700;
       font-size: 28px;
       line-height: 36px;
+
+      @media (max-width: $screen_lg) {
+        order: 1;
+      }
+
+      @media (max-width: $screen_md) {
+        font-size: 18px;
+        line-height: 23px;
+      }
 
       span, b {
         font-weight: inherit;
@@ -154,6 +266,10 @@
       b {
         margin-left: 8px;
         color: $color_green;
+
+        @media (max-width: $screen_md) {
+          margin-left: 5px;
+        }
       }
     }
 
@@ -163,6 +279,17 @@
       font-size: 18px;
       line-height: 23px;
       color: $color_gray_2;
+
+      @media (max-width: $screen_lg) {
+        order: 0;
+        margin-bottom: 2px;
+      }
+
+      @media (max-width: $screen_md) {
+        margin-bottom: 4px;
+        font-size: 12px;
+        line-height: 16px;
+      }
     }
   }
 
@@ -190,9 +317,19 @@
     background-size: 16px auto;
     box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
 
+    @media (max-width: $screen_lg) {
+      min-height: 58px; 
+      border-color: $color_gray_3;
+    }
+
     > p {
       font-size: 20px;
       line-height: 26px;
+
+      @media (max-width: $screen_md) {
+        font-size: 14px;
+        line-height: 18px;
+      }
 
       b {
         font-weight: 700;
@@ -206,16 +343,32 @@
     @include flex();
     margin-top: 8px;
 
+    @media (max-width: $screen_md) {
+      display: block;
+    }
+
     &-left {
       position: relative;
       width: 50.6%;
       padding-right: 8px;
+
+      @media (max-width: $screen_md) {
+        display: block;
+        width: auto;
+        padding-right: 0;
+      }
     }
 
     &-right {
       position: relative;
       width: 49.4%;
       padding-left: 8px;
+
+      @media (max-width: $screen_md) {
+        display: block;
+        width: auto;
+        padding-left: 0;
+      }
     }
   }
 
@@ -232,11 +385,26 @@
     background-size: 20px auto;
     box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
     
+    @media (max-width: $screen_lg) {
+      min-height: 52px; 
+      border-color: $color_gray_3;
+    }
+
+    @media (max-width: $screen_md) {
+      min-height: 59px;
+    }
+
     > p {
       max-width: 150px;
       font-size: 14px;
       line-height: 18px;
       color: $color_gray_2;
+
+      @media (max-width: $screen_lg) {
+        max-width: 130px;
+        font-size: 12px;
+        line-height: 16px;
+      }
     }
 
     > b {
@@ -257,11 +425,25 @@
     background-size: 20px auto;
     box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
     
+    @media (max-width: $screen_lg) {
+      min-height: 52px; 
+      border-color: $color_gray_3;
+    }
+
+    @media (max-width: $screen_md) {
+      min-height: 59px;
+    }
+
     > p {
       max-width: 100px;
       font-size: 14px;
       line-height: 18px;
       color: $color_gray_2;
+
+      @media (max-width: $screen_lg) {
+        font-size: 12px;
+        line-height: 16px;
+      }
     }
 
     > b {
@@ -280,6 +462,15 @@
     background: url('../../img/home-video-check-in.png') center no-repeat;
     background-size: cover;
     overflow: hidden;
+
+    @media (max-width: $screen_lg) {
+      height: 112px;
+    }
+
+    @media (max-width: $screen_md) {
+      margin-top: 16px;
+      height: 76px;
+    }
 
     > span {
       @include inline_block();

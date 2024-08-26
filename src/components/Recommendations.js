@@ -39,7 +39,7 @@ const Recommendations = ({...props}) => {
           <NavLink className="recommendations__slider-cont" to="/">
             <picture className="recommendations__slider-img">
               <img src={slider1} alt="images" />
-              <span>Restaurents</span>
+              <span>Restaurants</span>
             </picture>
           </NavLink>
         </div>
@@ -72,7 +72,7 @@ const Recommendations = ({...props}) => {
           <NavLink className="recommendations__slider-cont" to="/">
             <picture className="recommendations__slider-img">
               <img src={slider1} alt="images" />
-              <span>Restaurents</span>
+              <span>Restaurants</span>
             </picture>
           </NavLink>
         </div>

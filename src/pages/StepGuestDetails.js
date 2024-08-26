@@ -109,7 +109,7 @@ const StepGuestDetails = ({...prors}) => {
 
             <div className="step__button">
               <NavLink className="button button--tertiary" to="/step-contact-information">back</NavLink>
-              <NavLink className="button" to="/step-extra-services">back</NavLink>
+              <NavLink className="button" to="/step-extra-services">next</NavLink>
             </div>
             
           </div>
