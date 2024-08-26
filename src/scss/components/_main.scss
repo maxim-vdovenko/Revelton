@@ -17,6 +17,7 @@ html, body {
 
 body {
   background-color: $color_fon;
+  min-width: $width_min;
   // -webkit-overflow-scrolling: touch;
 }
 

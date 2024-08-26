@@ -1,7 +1,10 @@
 .recommendations {
   @include block();
-  margin-top: 78px;
-  margin-bottom: 49px;
+  margin: 78px 0 49px 0;
+
+  @media (max-width: $screen_md) {
+    margin: 38px 0;
+  }
 
   &__cont {
     @include block();
@@ -14,6 +17,26 @@
     $slid: &;
     margin: 0 -16px !important;
     cursor: grab;
+
+    @media (max-width: $screen_sm) {
+      margin: 0 !important;
+      cursor: auto;
+
+      .swiper-wrapper {
+        display: block;
+        height: auto !important;
+        transform: translate3d(0, 0, 0) !important;
+      }
+
+      .swiper-slide {
+        display: block !important;
+        width: 100% !important;
+
+        &:not(:last-child) {
+          margin-bottom: 24px;
+        }
+      }
+    }
 
     &:active {
       cursor: grabbing;
@@ -43,6 +66,10 @@
           background-color: rgba(255, 255, 255, .4);
         }
       }
+
+      @media (max-width: $screen_sm) {
+        display: none;
+      }
     }
 
     &-prev {
@@ -58,6 +85,10 @@
     &-block {
       @include block();
       padding: 0 16px;
+
+      @media (max-width: $screen_sm) {
+        padding: 0;
+      }
     }
 
     &-cont {
@@ -79,6 +110,7 @@
         width: 100%;
         height: 100%;
         border-radius: 8px;
+        object-fit: cover;
       }
 
       > span {

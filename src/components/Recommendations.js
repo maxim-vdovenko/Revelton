@@ -7,6 +7,7 @@ import 'swiper/css';
 import slider1 from '../img/recommendations/img-1.png';
 import slider2 from '../img/recommendations/img-2.png';
 import slider3 from '../img/recommendations/img-3.png';
+import slider4 from '../img/recommendations/img-4.png';
 
 const Recommendations = ({...props}) => {
   const [swiper, setSwiper] = useState(0);
@@ -16,13 +17,13 @@ const Recommendations = ({...props}) => {
     <Swiper
       className="recommendations__slider"
       autoHeight={true}
-      slidesPerView={3}
+      slidesPerView={2}
       navigation={{
         prevEl: '.recommendations__slider-prev',
         nextEl: '.recommendations__slider-next',
       }}
       onSlideChange={() => {
-        const quantity = swiper.slides.length - 2;
+        const quantity = swiper.slides.length - ((window.innerWidth >= 768) ? 2 : 1);
         const index = swiper.activeIndex;
 
         if (index === 0) setSwiperIndex('first')
@@ -32,6 +33,11 @@ const Recommendations = ({...props}) => {
       onSwiper={swip => setSwiper(swip)}
       effect={'slide'}
       modules={[Scrollbar]}
+      breakpoints={{
+        768: {
+          slidesPerView: 3,
+        },
+      }}
     >
 
       <SwiperSlide>
@@ -71,30 +77,8 @@ const Recommendations = ({...props}) => {
         <div className="recommendations__slider-block">
           <NavLink className="recommendations__slider-cont" to="/">
             <picture className="recommendations__slider-img">
-              <img src={slider1} alt="images" />
-              <span>Restaurants</span>
-            </picture>
-          </NavLink>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div className="recommendations__slider-block">
-          <NavLink className="recommendations__slider-cont" to="/">
-            <picture className="recommendations__slider-img">
-              <img src={slider2} alt="images" />
-              <span>Museums</span>
-            </picture>
-          </NavLink>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div className="recommendations__slider-block">
-          <NavLink className="recommendations__slider-cont" to="/">
-            <picture className="recommendations__slider-img">
-              <img src={slider3} alt="images" />
-              <span>With kids</span>
+              <img src={slider4} alt="images" />
+              <span>Hidden gems</span>
             </picture>
           </NavLink>
         </div>

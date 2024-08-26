@@ -671,6 +671,10 @@
   @include block();
   margin: 38px 0 -10px 0;
 
+  @media (max-width: $screen_md) {
+    margin: 38px -24px -10px -24px;
+  }
+
   &__title {
     @include block();
 
@@ -687,6 +691,10 @@
     padding: 35px 24px 27px 24px;
     margin-top: 10px;
     background-color: rgba(186, 203, 209, 0.2);
+
+    @media (max-width: $screen_md) {
+      padding: 35px 20px 27px 20px;
+    }
   }
 
   &__contWrapper {
@@ -721,8 +729,17 @@
       font-size: 18px;
       line-height: 23px;
 
+      @media (max-width: $screen_md) {
+        font-size: 14px;
+        line-height: 19px;
+      }
+
       &:last-child {
         padding-left: 15px;
+
+        @media (max-width: $screen_md) {
+          padding-left: 5px;
+        }
       }
     }
 

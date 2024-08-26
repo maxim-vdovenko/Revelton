@@ -120,13 +120,17 @@
     justify-content: center;
     width: 33px;
     height: 33px;
-    margin-left: 19px;
+    margin-left: 26px;
     cursor: pointer;
     user-select: none;
     z-index: 1002;
 
     @media (max-width: $screen_lg) {
       @include flex();
+    }
+
+    @media (max-width: 340px) {
+      margin-left: 10px;
     }
 
     span {

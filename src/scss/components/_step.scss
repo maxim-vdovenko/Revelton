@@ -3,6 +3,10 @@
   @include block();
   padding-bottom: 32px;
 
+  @media (max-width: $screen_md) {
+    padding-bottom: 16px;
+  }
+
   #{$cont} {
     max-width: 468px;
   }
@@ -28,6 +32,10 @@
     padding: 38px 32px 32px 32px;
     background-color: $color_white;
     box-shadow: 0 4px 59px -24px rgba(0, 0, 0, .1);
+
+    @media (max-width: $screen_md) {
+      padding: 38px 24px 32px 24px;
+    }
   }
 
   &__field {
