@@ -109,70 +109,74 @@ const Main = () => {
 
           <div className="extraServices__cont">
 
-            <div className="extraServices__block">
+            <div className="extraServices__wraper">
 
-              <div className="extraServices__box">
-                <div className="extraServices__img">
-                  <img src={imgParking} alt="img" />
-                  <span className="extraServices__flag">Popular choice</span>
-                  <span className="button">order</span>
-                </div>
+              <div className="extraServices__block">
 
-                <div className="extraServices__head">
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__title">Parking</span>
-                    <a className="extraServices__more" href="/">Learn more</a>
+                <div className="extraServices__box">
+                  <div className="extraServices__img">
+                    <img src={imgParking} alt="img" />
+                    <span className="extraServices__flag">Popular choice</span>
+                    <span className="button">order</span>
                   </div>
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__price">€5</span>
-                    <span className="extraServices__info">Per 1 parking per night</span>
+
+                  <div className="extraServices__head">
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__title">Parking</span>
+                      <a className="extraServices__more" href="/">Learn more</a>
+                    </div>
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__price">€5</span>
+                      <span className="extraServices__info">Per 1 parking per night</span>
+                    </div>
                   </div>
-                </div>
 
-              </div>
-
-            </div>
-
-            <div className="extraServices__block">
-
-              <div className="extraServices__box">
-                <div className="extraServices__img">
-                  <img src={imgBreakfast} alt="img" />
-                  <span className="button">order</span>
-                </div>
-
-                <div className="extraServices__head">
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__title">Breakfast</span>
-                    <a className="extraServices__more" href="/">Learn more</a>
-                  </div>
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__price">€16</span>
-                    <span className="extraServices__info">Per 1 guest per night</span>
-                  </div>
                 </div>
 
               </div>
 
-            </div>
+              <div className="extraServices__block">
 
-            <div className="extraServices__block">
+                <div className="extraServices__box">
+                  <div className="extraServices__img">
+                    <img src={imgBreakfast} alt="img" />
+                    <span className="button">order</span>
+                  </div>
 
-              <div className="extraServices__box">
-                <div className="extraServices__img">
-                  <img src={imgAccommodation} alt="img" />
-                  <span className="button">order</span>
+                  <div className="extraServices__head">
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__title">Breakfast</span>
+                      <a className="extraServices__more" href="/">Learn more</a>
+                    </div>
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__price">€16</span>
+                      <span className="extraServices__info">Per 1 guest per night</span>
+                    </div>
+                  </div>
+
                 </div>
 
-                <div className="extraServices__head">
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__title">Pet accommodation</span>
-                    <a className="extraServices__more" href="/">Learn more</a>
+              </div>
+
+              <div className="extraServices__block">
+
+                <div className="extraServices__box">
+                  <div className="extraServices__img">
+                    <img src={imgAccommodation} alt="img" />
+                    <span className="button">order</span>
                   </div>
-                  <div className="extraServices__head-unit">
-                    <span className="extraServices__price">€15</span>
-                    <span className="extraServices__info">Per 1 pet per night</span>
+
+                  <div className="extraServices__head">
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__title">Pet accommodation</span>
+                      <a className="extraServices__more" href="/">Learn more</a>
+                    </div>
+                    <div className="extraServices__head-unit">
+                      <span className="extraServices__price">€15</span>
+                      <span className="extraServices__info">Per 1 pet per night</span>
+                    </div>
                   </div>
+
                 </div>
 
               </div>
@@ -220,13 +224,6 @@ const Main = () => {
                   </div>
                 </div>
 
-                <div className="usefulInformation__body usefulInformation__body--hotel">
-                  <span className="usefulInformation__body-title">In the hotel</span>
-                  <div className="usefulInformation__body-text">
-                    <p>Info about cleaning, guest areas, instructions for appliances and more</p>
-                  </div>
-                </div>
-
               </div>
               
             </div>
@@ -239,13 +236,6 @@ const Main = () => {
                   <span className="usefulInformation__head-title">Parking</span>
                   <div className="usefulInformation__head-text">
                     <p>There is a hotel parking next to the building. Parking lots are limited, please, book a parking space in advance. <a href="/">More details</a></p>
-                  </div>
-                </div>
-
-                <div className="usefulInformation__body usefulInformation__body--city">
-                  <span className="usefulInformation__body-title">In the city</span>
-                  <div className="usefulInformation__body-text">
-                    <p>Groceries, pharmacies, ATM and other places you might need</p>
                   </div>
                 </div>
 
@@ -265,6 +255,44 @@ const Main = () => {
                     <p><a href="/">+00 (000) 000-00-00</a></p>
                   </div>
                 </div>
+
+              </div>
+
+            </div>
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
+
+                <div className="usefulInformation__body usefulInformation__body--hotel">
+                  <span className="usefulInformation__body-title">In the hotel</span>
+                  <div className="usefulInformation__body-text">
+                    <p>Info about cleaning, guest areas, instructions for appliances and more</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
+
+                <div className="usefulInformation__body usefulInformation__body--city">
+                  <span className="usefulInformation__body-title">In the city</span>
+                  <div className="usefulInformation__body-text">
+                    <p>Groceries, pharmacies, ATM and other places you might need</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="usefulInformation__block">
+
+              <div className="usefulInformation__box">
 
                 <div className="usefulInformation__body usefulInformation__body--situations">
                   <span className="usefulInformation__body-title">For urgent situations</span>

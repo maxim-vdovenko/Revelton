@@ -2,29 +2,70 @@
   @include block();
   margin-top: 55px;
 
+  @media (max-width: $screen_lg) {
+    margin-top: 37px;
+  }
+
+  @media (max-width: $screen_md) {
+    margin-top: 40px;
+    padding: 5px 0 32px 0;
+    background-color: #F0F0F5;
+  }
+
   &__cont {
     @include flex();
+    flex-wrap: wrap;
     margin: 10px -8px 0 -8px;
+
+    @media (max-width: $screen_lg) {
+      margin-top: 27px;
+    }
+
+    @media (max-width: $screen_md) {
+      display: block;
+      margin: 26px 0 0 0;
+    }
   }
 
   &__block {
-    @include block();
+    @include flex();
     width: 33.33%;
     padding: 0 8px;
+
+    @media (max-width: $screen_md) {
+      display: block;
+      width: auto;
+      padding: 0;
+
+      &:not(:last-child) {
+        margin-bottom: 16px;
+      }
+    }
   }
   
   &__box {
-    @include block();
+    @include flex();
+    width: 100%;
+
+    @media (max-width: $screen_md) {
+      display: block;
+      width: auto;
+    }
   }
 
   &__head {
     @include block();
+    width: 100%;
     min-height: 109px;
     margin-bottom: 16px;
     padding: 6px 49px 8px 8px;
     border-radius: 8px;
     border: 1px solid $color_gray_light;
     background-color: $color_white;
+
+    @media (max-width: $screen_md) {
+      margin-bottom: 0;
+    }
 
     &:before {
       position: absolute;
@@ -54,8 +95,17 @@
         line-height: 18px;
         color: $color_gray_2;
 
+        @media (max-width: $screen_md) {
+          font-size: 12px;
+          line-height: 16px;
+        }
+
         &:not(:last-child) {
           margin-bottom: 4px;
+
+          @media (max-width: $screen_md) {
+            margin-bottom: 6px;
+          }
         }
 
         a {
@@ -98,6 +148,14 @@
     border-radius: 8px;
     background-color: $color_green;
 
+    @media (max-width: $screen_lg) {
+      padding: 6px 70px 8px 8px;
+    }
+
+    @media (max-width: $screen_md) {
+      min-height: 82px;
+    }
+
     &:before {
       position: absolute;
       top: 8px;
@@ -108,6 +166,11 @@
       background-repeat: no-repeat;
       background-position: center;
       background-size: 100% auto;
+
+      @media (max-width: $screen_lg) {
+        width: 54px;
+        height: 54px;
+      }
     }
 
     &-title {
@@ -116,16 +179,30 @@
       font-size: 24px;
       line-height: 31px;
       color: $color_white;
+
+      @media (max-width: $screen_lg) {
+        font-size: 20px;
+        line-height: 26px;
+      }
     }
 
     &-text {
       @include block();
       margin-top: 8px;
 
+      @media (max-width: $screen_lg) {
+        margin-top: 9px;
+      }
+
       p {
         font-size: 14px;
         line-height: 18px;
         color: $color_white;
+
+        @media (max-width: $screen_lg) {
+          font-size: 12px;
+          line-height: 16px;
+        }
       }
     }
 

@@ -2,6 +2,14 @@
   @include block();
   margin-top: 49px;
 
+  @media (max-width: $screen_lg) {
+    margin-top: 7px;
+  }
+
+  @media (max-width: $screen_md) {
+    margin-top: 40px;
+  }
+
   &__cont {
     @include flex();
     align-items: center;
@@ -14,6 +22,12 @@
     box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
     overflow: hidden;
 
+    @media (max-width: $screen_md) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 7px 16px 53px 16px;
+    }
+
     &:before {
       position: absolute;
       top: 0;
@@ -22,6 +36,10 @@
       height: 100%;
       content: '';
       background: linear-gradient(to right, rgba(255, 255, 250, 1) 0%, rgba(255, 255, 250, 1) 30%, transparent 90%);
+
+      @media (max-width: $screen_md) {
+        background: linear-gradient(to right, rgba(255, 255, 250, 1) 0%, rgba(255, 255, 250, 1) 50%, transparent 100%);
+      }
     }
   }
 
@@ -37,5 +55,13 @@
     height: 32px;
     padding: 0 24px;
     margin-left: 54px;
+    white-space: nowrap;
+
+    @media (max-width: $screen_md) {
+      position: absolute;
+      left: 15px;
+      bottom: 10px;
+      margin-left: 0;
+    }
   }
 }
