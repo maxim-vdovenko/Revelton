@@ -89,6 +89,7 @@ const Field = ({...props}) => {
         {value ? 
           <div className="input-field__clean" onClick={() => {
             setValue('');
+            if (!props.required) return;
             setError(true);
           }} />
         : false}
@@ -117,6 +118,7 @@ const SelectField = ({...props}) => {
           classNamePrefix="input-field"
           placeholder="Country" 
           options={props.options} 
+          onChange={(e) => props.setValue(e ? e.label : null)}
         />
 
         {/* <div className="input-field__clean input-field__clean--select" /> */}

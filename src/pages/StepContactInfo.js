@@ -7,13 +7,15 @@ import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 
 const StepContactInfo = ({...props}) => {
-  const server = props.props;
+  const domain = process.env.REACT_APP_DOMAIN;
   const id = useId();
   const options = [
     { value: 'chocolate', label: 'Chocolate' },
     { value: 'strawberry', label: 'Strawberry' },
     { value: 'vanilla', label: 'Vanilla' }
   ];
+
+  console.log('domain - ', domain)
 
   const typeTrip = ['business', 'holiday', 'staycation', 'remote work', 'family visit', 'other'];
   const [trip, setTrip] = useState([false, false, false, false, false, false]);
@@ -45,57 +47,38 @@ const StepContactInfo = ({...props}) => {
   const [phoneNumber, setPhoneNumber] = useState(null);
   
 
+  const url = domain + '/hotel/products/';
 
-  const url = server + '/hotel/products/';
 
 
 
   useEffect(() => {
+    const conditionMain = name && surname && phone && date && citizenship && address && city && country;
+    const conditionCompany = companyName && externalIdentifier && taxIdentifier && addressLine1 && companyCity && postalCode && companyCountry && invoicingEmail && phoneNumber;
 
-    // console.log('useEffect ---------------------')
-
-    // axios.post(url, {
-    //   hotelName: 'ReveltonStudiosPrague1',
-    // })
-    // .then(function (response) {
-    //   console.log(response);
-    // })
-    // .catch(function (error) {
-    //   console.log(error);
-    // });
-
-
-    // axios({
-    //   method: 'post',
-    //   url: url,
-    //   data: {
-    //     hotelName: 'ReveltonStudiosPrague1',
-    //   }
-    // }).then(function (response) {
-    //   console.log(response);
-    // })
-    // .catch(function (error) {
-    //   console.log(error);
-    // });
-
-    // api();
-
-  }, [])
+    if (conditionMain && !addFields) {
+      setNextActive(true); 
+    } else if (conditionCompany && conditionMain && addFields) {
+      setNextActive(true); 
+    } else {
+      setNextActive(false); 
+    }
+  }, [name, surname, phone, date, citizenship, address, city, country, addFields,
+      companyName, externalIdentifier, taxIdentifier, addressLine1, companyCity, 
+      postalCode, companyCountry, invoicingEmail, phoneNumber]
+  );
 
 
 
-  const api = async () => {
+
+
+  const sendAPI = async () => {
     // const answer = await axios.get(props.domain + `/public-api-get-exchange?pair=${pair}`);
-    const docs = await axios(server + `/v3/api-docs`);
+    const docs = await axios(domain + `/v3/api-docs`);
     console.log(docs)
-
     // if (answer.status === 200) {
-
     // }
   }
-
-
-
 
 
   return (
@@ -156,7 +139,8 @@ const StepContactInfo = ({...props}) => {
                 title={'Citizenship'}
                 required={true}
                 placeholder={'Country'}
-                options={options} 
+                options={options}
+                setValue={setCitizenship}
               />
 
             </div>
@@ -172,13 +156,15 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'Street, building'}
+                setValue={setAddress}
               />
 
               <Field 
                 title={'City'}
                 required={true}
                 mask={false}
-                placeholder={'City '}
+                placeholder={'City'}
+                setValue={setCity}
               />
 
               <SelectField 
@@ -186,6 +172,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 placeholder={'Country'}
                 options={options} 
+                setValue={setCountry}
               />
 
             </div>
@@ -228,6 +215,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'Street, building'}
+                setValue={setCompanyName}
               />
 
               <Field 
@@ -235,6 +223,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'External identifier'}
+                setValue={setExternalIdentifier}
               />
 
               <Field 
@@ -243,6 +232,7 @@ const StepContactInfo = ({...props}) => {
                 mask={'_________'}
                 replacement={{ _: /\d/ }}
                 placeholder={'000000000'}
+                setValue={setTaxIdentifier}
               />
 
               <Field 
@@ -250,6 +240,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={''}
+                setValue={setAddressLine1}
               />
 
               <Field 
@@ -257,6 +248,7 @@ const StepContactInfo = ({...props}) => {
                 required={false}
                 mask={false}
                 placeholder={''}
+                setValue={setAddressLine2}
               />
 
               <Field 
@@ -264,6 +256,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'City'}
+                setValue={setCompanyCity}
               />
 
               <Field 
@@ -271,6 +264,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'Postal code'}
+                setValue={setPostalCode}
               />
 
               <SelectField 
@@ -278,6 +272,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 placeholder={'Country'}
                 options={options} 
+                setValue={setCompanyCountry}
               />
 
               <Field 
@@ -285,6 +280,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'mail@mail.com'}
+                setValue={setInvoicingEmail}
               />
 
               <Field 
@@ -293,6 +289,7 @@ const StepContactInfo = ({...props}) => {
                 mask={'+1 (___) ___ __ __'}
                 replacement={{ _: /\d/ }}
                 placeholder={'+0 000 000 00 00'}
+                setValue={setPhoneNumber}
               />
 
             </div>
@@ -308,10 +305,12 @@ const StepContactInfo = ({...props}) => {
               : 
                 <button className="button button--disabled" onClick={() => {
 
+                  console.log('--------------------------');
+                  // console.log(name + ' - ' + surname + ' - ' + phone + ' - ' + date + ' - ' + citizenship);
+                  // console.log(address + ' - ' + city + ' - ' + country);
 
-                  console.log('--------------------------')
-                  console.log(name + ' - ' + surname + ' - ' + phone + ' - ' + date);
-
+                  console.log(companyName + ' - ' + externalIdentifier + ' - ' + taxIdentifier + ' - ' + addressLine1 + ' - ' + addressLine2);
+                  console.log(companyCity + ' - ' + postalCode + ' - ' + companyCountry + ' - ' + invoicingEmail + ' - ' + phoneNumber);
 
                 }}>next</button>
               }
