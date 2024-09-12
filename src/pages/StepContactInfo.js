@@ -14,18 +14,45 @@ const StepContactInfo = ({...props}) => {
     { value: 'strawberry', label: 'Strawberry' },
     { value: 'vanilla', label: 'Vanilla' }
   ];
+
   const typeTrip = ['business', 'holiday', 'staycation', 'remote work', 'family visit', 'other'];
+  const [trip, setTrip] = useState([false, false, false, false, false, false]);
 
-  const [nextActive, setNextActive] = useState(true);
+  const [nextActive, setNextActive] = useState(false);
+  const [addFields, setAddFields] = useState(false);
 
 
+  const [contactData, setContactData] = useState(null);
+
+  const [name, setName] = useState(null);
+  const [surname, setSurname] = useState(null);
+  const [phone, setPhone] = useState(null);
+  const [date, setDate] = useState(null);
+  const [citizenship, setCitizenship] = useState(null);
+  const [address, setAddress] = useState(null);
+  const [city, setCity] = useState(null);
+  const [country, setCountry] = useState(null);
+
+  const [companyName, setCompanyName] = useState(null);
+  const [externalIdentifier, setExternalIdentifier] = useState(null);
+  const [taxIdentifier, setTaxIdentifier] = useState(null);
+  const [addressLine1, setAddressLine1] = useState(null);
+  const [addressLine2, setAddressLine2] = useState(null);
+  const [companyCity, setCompanyCity] = useState(null);
+  const [postalCode, setPostalCode] = useState(null);
+  const [companyCountry, setCompanyCountry] = useState(null);
+  const [invoicingEmail, setInvoicingEmail] = useState(null);
+  const [phoneNumber, setPhoneNumber] = useState(null);
+  
 
 
   const url = server + '/hotel/products/';
 
+
+
   useEffect(() => {
 
-    console.log('useEffect ---------------------')
+    // console.log('useEffect ---------------------')
 
     // axios.post(url, {
     //   hotelName: 'ReveltonStudiosPrague1',
@@ -53,8 +80,8 @@ const StepContactInfo = ({...props}) => {
 
     // api();
 
-
   }, [])
+
 
 
   const api = async () => {
@@ -94,6 +121,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'First name'}
+                setValue={setName}
               />
 
               <Field 
@@ -101,6 +129,7 @@ const StepContactInfo = ({...props}) => {
                 required={true}
                 mask={false}
                 placeholder={'Second name'}
+                setValue={setSurname}
               />
 
               <Field 
@@ -109,6 +138,8 @@ const StepContactInfo = ({...props}) => {
                 mask={'+1 (___) ___ __ __'}
                 replacement={{ _: /\d/ }}
                 placeholder={'+0 000 000 00 00'}
+                phoneInf={true}
+                setValue={setPhone}
               />
 
               <Field 
@@ -117,6 +148,8 @@ const StepContactInfo = ({...props}) => {
                 mask={'dd/mm/yyyy'}
                 replacement={{ d: /\d/, m: /\d/, y: /\d/ }}
                 placeholder={'00/00/0000'}
+                dateInf={true}
+                setValue={setDate}
               />
 
               <SelectField 
@@ -167,10 +200,100 @@ const StepContactInfo = ({...props}) => {
               {(typeTrip && typeTrip.length) ? typeTrip.map((element, index) => {
                 const idKey = `type-check-${index}-${id}`;
                 return <div className="checkButton checkButton--quaternary" key={idKey}>
-                   <input type="checkbox" id={idKey} />
-                   <label htmlFor={idKey}>{element}</label>
-                 </div>
+
+                  <input type="checkbox" id={idKey} defaultChecked={trip[index]} onChange={() => {
+                    let tr = trip;
+                    tr[index] = !tr[index];
+                    setTrip(tr);
+
+                    if (element === 'business') {
+                      setAddFields(!addFields);
+                    }
+                   }} />
+
+                  <label htmlFor={idKey}>{element}</label>
+                </div>
               }): false}
+
+            </div>
+
+            <div className={`step__field step__field--business ${addFields ? 'active' : ''}`}>
+
+              <div className="subTitleBlock">
+                <h3>Company</h3>
+              </div>
+
+              <Field 
+                title={'Company name'}
+                required={true}
+                mask={false}
+                placeholder={'Street, building'}
+              />
+
+              <Field 
+                title={'External identifier'}
+                required={true}
+                mask={false}
+                placeholder={'External identifier'}
+              />
+
+              <Field 
+                title={'Tax identifier'}
+                required={true}
+                mask={'_________'}
+                replacement={{ _: /\d/ }}
+                placeholder={'000000000'}
+              />
+
+              <Field 
+                title={'Address line 1'}
+                required={true}
+                mask={false}
+                placeholder={''}
+              />
+
+              <Field 
+                title={'Address line 2'}
+                required={false}
+                mask={false}
+                placeholder={''}
+              />
+
+              <Field 
+                title={'City'}
+                required={true}
+                mask={false}
+                placeholder={'City'}
+              />
+
+              <Field 
+                title={'Postal code'}
+                required={true}
+                mask={false}
+                placeholder={'Postal code'}
+              />
+
+              <SelectField 
+                title={'Country'}
+                required={true}
+                placeholder={'Country'}
+                options={options} 
+              />
+
+              <Field 
+                title={'Invoicing email'}
+                required={true}
+                mask={false}
+                placeholder={'mail@mail.com'}
+              />
+
+              <Field 
+                title={'Phone number'}
+                required={true}
+                mask={'+1 (___) ___ __ __'}
+                replacement={{ _: /\d/ }}
+                placeholder={'+0 000 000 00 00'}
+              />
 
             </div>
 
@@ -182,7 +305,15 @@ const StepContactInfo = ({...props}) => {
             <div className="step__button">
               {nextActive ? 
                 <NavLink className="button" to="/step-guest-details">next</NavLink>
-              : <span className="button button--disabled">next</span>
+              : 
+                <button className="button button--disabled" onClick={() => {
+
+
+                  console.log('--------------------------')
+                  console.log(name + ' - ' + surname + ' - ' + phone + ' - ' + date);
+
+
+                }}>next</button>
               }
             </div>
             

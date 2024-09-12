@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useInsertionEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { InputMask, useMask } from '@react-input/mask';
 import Select from 'react-select'
 
@@ -8,21 +8,53 @@ const Field = ({...props}) => {
   const [valid, setValid] = useState(false);
 
   const [valueMask, setValueMask] = useState('');
+  const [inputMask, setInputMask] = useState('');
   const [value, setValue] = useState('');
 
 
-  // useEffect(() => {
+  useEffect(() => {
+    if (!props.setValue) return;
+    props.setValue(value);
+  }, [value]);
 
-  //   console.log(valueMask)
-  // }, [valueMask])
+  useEffect(() => {
+    if (validMask && error) props.setValue('');
+  }, [error]);
+
 
   const inputRef = useMask({ mask: props.mask, replacement: props.replacement, onMask: e => {
-    setValueMask(e.detail.value)
+    setValueMask(e.detail.value);
+    setInputMask(e.detail.input);
     setValidMask(e.detail.isValid);
+
+    if (!props.setValue) return;
+
+    if (props.phoneInf) {
+      if (e.detail.isValid) props.setValue(e.detail.input);
+      else props.setValue('');
+      return;
+    } 
+
+    if (props.dateInf) {
+      if (e.detail.isValid) {
+        const dateVal = (e.detail.value).replace(/\//gi, '-');
+        props.setValue(dateVal);
+      } else {
+        props.setValue('');
+      }
+      return;
+    }
+
+    if (e.detail.isValid) props.setValue(e.detail.value);
+    else props.setValue('');
+
   } });
 
   function validTextFn({target: {value}}) {
     setValue(value);
+   
+    if (!props.required) return;
+
     if (value !== '') {
       setError(false);
     } else {

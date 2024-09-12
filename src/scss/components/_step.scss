@@ -44,6 +44,14 @@
     &--first {
       margin-top: 44px;
     }
+
+    &--business {
+      display: none;
+
+      &.active {
+        display: block;
+      }
+    }
   }
 
   &__type {
