@@ -74,6 +74,15 @@
     background-size: contain;
   }
 
+  &__checkIconError {
+    @include block();
+    width: 94px;
+    height: 94px;
+    margin: 10px auto 48px auto;
+    background: url('../../images/error-mark-red.svg') center no-repeat;
+    background-size: contain;
+  }
+
   &__info {
     @include block();
     margin-top: 25px;
@@ -118,6 +127,14 @@
 
       .button {
         max-width: 218px;
+      }
+    }
+
+    &--narrowMin {
+      justify-content: center;
+
+      .button {
+        max-width: 176px;
       }
     }
   }

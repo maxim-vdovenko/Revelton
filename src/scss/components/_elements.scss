@@ -292,6 +292,12 @@
       line-height: 36px;
     }
   }
+
+  &--indent {
+    > p {
+      margin-top: 23px;
+    }
+  }
 }
 
 .subTitleBlock {

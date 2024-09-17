@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import { CopyToClipboard } from 'react-copy-to-clipboard';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -11,10 +12,21 @@ import imgParking from '../img/extra-services/parking.png';
 import imgBreakfast from '../img/extra-services/breakfast.png';
 import imgAccommodation from '../img/extra-services/pet-accommodation.png';
 
-import { ModalManageStay } from '../components/Modals';
+import { ModalManageStay, ModalDone, ModalVideo } from '../components/Modals';
 
 const Main = () => {
   const [activeManageStay, setActiveManageStay] = useState(false);
+
+  const [activeDone, setActiveDone] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(false);
+  const [copyData, setCopyData] = useState(null);
+
+
+
+  const onCopyFn = () => {
+    setActiveDone(true);
+    setTimeout(() => setActiveDone(false), 1000);
+  };
 
   return (
     <>
@@ -66,7 +78,10 @@ const Main = () => {
 
               <div className="home__address">
                 <p>Ruská 433/6, 351 01Františkovy Lázně, Česká Republika, <b>Floor 1, Apartment 112</b></p>
-                <div className="home__copy" />
+
+                <CopyToClipboard text={'Ruská 433/6, 351 01Františkovy Lázně, Česká Republika, Floor 1, Apartment 112'} onCopy={onCopyFn}>
+                  <div className="home__copy" onClick={e => setCopyData('Ruská 433/6, 351 01Františkovy Lázně, Česká Republika, Floor 1, Apartment 112')} />
+                </CopyToClipboard>
               </div>
 
               <div className="home__bottom">
@@ -75,12 +90,18 @@ const Main = () => {
 
                   <div className="home__code">
                     <p>Code to open Apartment door</p><b>09456</b>
-                    <div className="home__copy" />
+
+                    <CopyToClipboard text={'09456'} onCopy={onCopyFn}>
+                      <div className="home__copy" onClick={e => setCopyData('09456')} />
+                    </CopyToClipboard>
                   </div>
 
                   <div className="home__wifi">
                     <p>Wi-Fi <br /> Revelton 112</p><b>5658111583</b>
-                    <div className="home__copy" />
+
+                    <CopyToClipboard text={'5658111583'} onCopy={onCopyFn}>
+                      <div className="home__copy" onClick={e => setCopyData('5658111583')} />
+                    </CopyToClipboard>
                   </div>
 
                 </div>
@@ -89,7 +110,7 @@ const Main = () => {
 
                   <div className="home__informer">
                     <span>How to check-in</span>
-                    <div className="home__informer-play" />
+                    <div className="home__informer-play" onClick={() => setActiveVideo(true)} />
                   </div>
 
                 </div>
@@ -336,6 +357,20 @@ const Main = () => {
       <ModalManageStay 
         activeManageStay={activeManageStay}
         setActiveManageStay={setActiveManageStay}
+      />
+
+      <ModalDone
+        title={'Copied!'} 
+        activeDone={activeDone}
+        setActiveDone={setActiveDone}
+      />
+
+      <ModalVideo 
+        title={'Washing machine'}
+        url={'https://youtu.be/Vb1XNiFUCC8'}
+        urlMap={'https://maps.app.goo.gl/Hpjsdnn1ghFFs6gD6'}
+        activeVideo={activeVideo}
+        setActiveVideo={setActiveVideo}
       />
 
       <Footer />

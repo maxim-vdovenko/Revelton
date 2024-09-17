@@ -5,8 +5,8 @@ import { SelectField } from '../components/Fields';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Order from '../components/Order';
-
 import Availability from '../components/Availability';
+
 
 const ChangeDates = () => {
   const dateOptions = [
@@ -84,32 +84,25 @@ const ChangeDates = () => {
             : false}
 
 
-{data ?
-  <div className="availability-wrapper">
+            {data ?
+              <div className="availability-wrapper">
 
-    <Availability 
-      selected={true}
-      address={'Kaleju iela 59, Lv-1050Riga Latvia'}
-      title={'Revelton Suites'}
-      price={'€ 198.00'}
-    />
+                <Availability 
+                  selected={true}
+                  address={'Kaleju iela 59, Lv-1050Riga Latvia'}
+                  title={'Revelton Suites'}
+                  price={'€ 198.00'}
+                />
 
-    <Availability 
-      selected={false}
-      address={'Kaleju iela 59, Lv-1050Riga Latvia'}
-      title={'Revelton Suites'}
-      price={'€ 220.05'}
-    />
+                <Availability 
+                  selected={false}
+                  address={'Kaleju iela 59, Lv-1050Riga Latvia'}
+                  title={'Revelton Suites'}
+                  price={'€ 220.05'}
+                />
 
-   
-
-
-
-
-
-
-  </div>
-: false}
+              </div>
+            : false}
 
 
 

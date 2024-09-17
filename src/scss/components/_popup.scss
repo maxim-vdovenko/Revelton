@@ -132,6 +132,66 @@
     }
   }
 
+  &__video {
+    @include block();
+    height: 361px;
+    border-radius: 8px;
+    margin-top: 32px;
+    overflow: hidden;
+
+    @media (max-width: $screen_sm) {
+      margin-top: 20px;
+      height: 300px;
+    }
+
+    @media (max-width: $screen_xs) {
+      height: 200px;
+    }
+  }
+
+  &__buttonVideo {
+    @include flex();
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 32px;
+
+    @media (max-width: $screen_sm) {
+      margin-top: 20px;
+    }
+
+    .button {
+      &:nth-child(1) {
+        width: calc(50% - 12px);
+        margin-right: 12px;
+
+        @media (max-width: $screen_sm) {
+          width: 100%;
+          margin-right: 0;
+        }
+      }
+
+      &:nth-child(2) {
+        width: calc(50% - 12px);
+        margin-left: 12px;
+
+        @media (max-width: $screen_sm) {
+          width: 100%;
+          margin-left: 0;
+          margin-top: 10px;
+        }
+      }
+
+      &:nth-child(3) {
+        width: 100%;
+        margin-top: 32px;
+
+        @media (max-width: $screen_sm) {
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+
   &--done {
     #{$bl}__block {
       @include flex();

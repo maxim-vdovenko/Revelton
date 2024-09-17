@@ -88,7 +88,7 @@ const Availability = ({...props}) => {
         </div>
       </div>
 
-      <sapn className="availability__informer">Difference to pay <b>€ 20 per night</b></sapn>
+      <span className="availability__informer">Difference to pay <b>€ 20 per night</b></span>
 
       <div className={`availability__text ${openText ? 'open' : ''}`} style={{height: textHeight + 'px'}}>
         <div className="availability__text-cont">

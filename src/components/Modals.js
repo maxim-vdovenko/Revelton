@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
+import ReactPlayer from 'react-player';
 
 const ModalManageStay = ({...props}) => {
  
@@ -26,13 +27,13 @@ const ModalManageStay = ({...props}) => {
             <span>Change category</span>
           </NavLink>
 
-          <div className="popup__manage-box popup__manage-box--add">
+          <NavLink className="popup__manage-box popup__manage-box--add" to="/add-guest"> 
             <span>Add a guest</span>
-          </div>
+          </NavLink>
 
-          <div className="popup__manage-box popup__manage-box--cancel">
+          <NavLink className="popup__manage-box popup__manage-box--cancel" to="/cancel-reservation"> 
             <span>Cancel reservation</span>
-          </div>
+          </NavLink>
 
         </div>
 
@@ -54,4 +55,35 @@ const ModalDone = ({...props}) => {
   )
 }
 
-export { ModalManageStay, ModalDone };
+const ModalVideo = ({...props}) => {
+
+  return (
+    <div className={`popup popup--video ${props.activeVideo ? 'active' : ''}`} onClick={() => props.setActiveVideo(false)}>
+      <div className="popup__block" onClick={e => e.stopPropagation()}>
+        <button className="popup__close" onClick={() => props.setActiveVideo(false)} />
+     
+        <span className="popup__title">{props.title}</span>
+
+        <div className="popup__video">
+          <ReactPlayer 
+            url={props.activeVideo ? props.url : false} 
+            playing={props.activeVideo ? true : false}
+            width='100%'
+            height='100%'
+          />
+        </div> 
+
+        <div className="popup__buttonVideo">
+          <a className="button button--quaternary" href={props.urlMap} target="_blank" rel="noreferrer">open instruction</a>
+          <a className="button button--quaternary" href={props.url} target="_blank" rel="noreferrer">watch video</a>
+          <button className="button button--tertiary" onClick={() => {
+            props.setActiveVideo(false);
+          }}>back</button>
+        </div> 
+
+      </div>
+    </div> 
+  )
+}
+
+export { ModalManageStay, ModalDone, ModalVideo };
