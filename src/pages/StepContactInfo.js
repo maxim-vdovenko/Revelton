@@ -83,8 +83,12 @@ const StepContactInfo = ({...props}) => {
 
   return (
     <>
-      <Header classPrefix={'header--narrow'} />
-      
+      <Header
+        classPrefix={'header--narrow'} 
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
+
       <section className="step">
         <div className="container">
 

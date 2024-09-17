@@ -8,7 +8,7 @@ import Order from '../components/Order';
 import Availability from '../components/Availability';
 
 
-const AddGuest = () => {
+const AddGuest = ({...props}) => {
   const [quantity, setQuantity] = useState(1);
   const [guestsDelete, setQuestsDelete] = useState([]);
 
@@ -22,7 +22,10 @@ const AddGuest = () => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="step step--topIndent">
 

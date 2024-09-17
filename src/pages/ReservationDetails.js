@@ -11,7 +11,10 @@ const ReservationDetails = ({...props}) => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="step step--topIndent">
 

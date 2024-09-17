@@ -9,12 +9,16 @@ import imgParking from '../img/extra-services/parking.png';
 import imgBreakfast from '../img/extra-services/breakfast.png';
 import imgAccommodation from '../img/extra-services/pet-accommodation.png';
 
-const StepExtraServices = () => {
+const StepExtraServices = ({...props}) => {
 
   return (
     <>
-      <Header classPrefix={'header--narrow'} />
-      
+      <Header
+        classPrefix={'header--narrow'} 
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
+
       <section className="step">
         <div className="container">
 

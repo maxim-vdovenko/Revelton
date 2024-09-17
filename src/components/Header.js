@@ -45,7 +45,10 @@ const Header = ({...props}) => {
               </div>
             : false}
 
-            <Language />
+            <Language 
+              language={props.language}
+              setLanguage={props.setLanguage}
+            />
 
             {!props.classPrefix ? 
               <div className="header__nav">

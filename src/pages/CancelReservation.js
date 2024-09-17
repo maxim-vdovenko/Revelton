@@ -6,11 +6,14 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 
-const CancelReservation = () => {
+const CancelReservation = ({...props}) => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="step step--topIndent">
 

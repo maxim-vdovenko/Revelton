@@ -1,10 +1,10 @@
 import { useId, useState, useEffect, useRef } from 'react';
 
-const Language = () => {
+const Language = ({...props}) => {
   const id = useId();
   const rootEl = useRef(null);
   const [active, setActive] = useState(false);
-  const [currentName, setCurrentName] = useState('EN');
+  const [currentName, setCurrentName] = useState(props.language);
   const name = ['EN', 'DE', 'PL', 'RU', 'CS'];
 
   useEffect(() => {
@@ -19,6 +19,7 @@ const Language = () => {
       <ul className="language__body">
         {name.map((element, index) => {
           return <li className={currentName === element ? 'active' : ''} onClick={() => {
+            props.setLanguage(element);
             setCurrentName(element);
             setActive(false);
           }} key={`language-${index}-${id}`}><span>{element}</span></li>

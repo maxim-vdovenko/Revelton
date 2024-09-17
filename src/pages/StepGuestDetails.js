@@ -5,11 +5,9 @@ import Header from '../components/Header';
 import StepBar from '../components/StepBar';
 import Order from '../components/Order';
 
-const StepGuestDetails = ({...prors}) => {
+const StepGuestDetails = ({...props}) => {
   const [quantity, setQuantity] = useState(1);
   const [guestsDelete, setQuestsDelete] = useState([]);
-
-  // console.log('StepGuestDetails - ', prors);
   
   let guests = [
     {title: 'Main Guest', name: 'Name Surname'},
@@ -21,8 +19,12 @@ const StepGuestDetails = ({...prors}) => {
 
   return (
     <>
-      <Header classPrefix={'header--narrow'} />
-      
+      <Header
+        classPrefix={'header--narrow'} 
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
+
       <section className="step">
         <div className="container">
 

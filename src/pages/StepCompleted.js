@@ -3,11 +3,15 @@ import { NavLink } from 'react-router-dom';
 
 import Header from '../components/Header';
 
-const StepCompleted = ({stepBar}) => {
+const StepCompleted = ({stepBar, ...props}) => {
   return (
     <>
-      <Header classPrefix={'header--narrow'} />
-      
+      <Header
+        classPrefix={'header--narrow'} 
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
+
       <section className="step">
         <div className="container">
 

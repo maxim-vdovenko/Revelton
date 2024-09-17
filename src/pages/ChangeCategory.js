@@ -7,12 +7,14 @@ import Order from '../components/Order';
 import Availability from '../components/Availability';
 
 
-const ChangeCategory = () => {
-
+const ChangeCategory = ({...props}) => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="step step--topIndent">
 

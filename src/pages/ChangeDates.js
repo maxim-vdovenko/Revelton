@@ -8,7 +8,7 @@ import Order from '../components/Order';
 import Availability from '../components/Availability';
 
 
-const ChangeDates = () => {
+const ChangeDates = ({...props}) => {
   const dateOptions = [
     { value: 'value1', label: 'Wed, 22 Nov — Fri, 24 Jul' },
     { value: 'value2', label: 'Wed, 22 Nov — Fri, 24 Jul' },
@@ -33,7 +33,10 @@ const ChangeDates = () => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="step step--topIndent">
 

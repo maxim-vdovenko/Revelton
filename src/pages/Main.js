@@ -14,7 +14,7 @@ import imgAccommodation from '../img/extra-services/pet-accommodation.png';
 
 import { ModalManageStay, ModalDone, ModalVideo } from '../components/Modals';
 
-const Main = () => {
+const Main = ({...props}) => {
   const [activeManageStay, setActiveManageStay] = useState(false);
 
   const [activeDone, setActiveDone] = useState(false);
@@ -30,7 +30,10 @@ const Main = () => {
 
   return (
     <>
-      <Header />
+      <Header
+        language={props.language}
+        setLanguage={props.setLanguage}
+      />
       
       <section className="home">
 
