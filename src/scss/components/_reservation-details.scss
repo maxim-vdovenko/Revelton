@@ -1,0 +1,49 @@
+.reservationDetails {
+  @include block();
+  margin-top: 16px;
+
+  &__block {
+    @include block();
+    border-top: 1px solid $color_gray_light;
+    padding-top: 14px;
+
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+  }
+
+  &__title {
+    @include block();
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  &__list {
+    @include block();
+    margin-top: 24px;
+
+    li {
+      @include block();
+
+      &:not(:last-child) {
+        margin-bottom: 23px;
+      }
+    }
+
+    span {
+      @include block();
+      margin-bottom: 6px;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray_2;
+    }
+
+    b {
+      @include block();
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 23px;
+    }
+  }
+}

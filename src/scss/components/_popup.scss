@@ -1,0 +1,155 @@
+.popup {
+  $bl: &;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, .75);
+  z-index: 1001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease-in-out;
+
+  &__block {
+    @include block();
+    width: 100%;
+    max-width: 600px;
+    padding: 29px 32px 32px 32px;
+    background-color: $color_white;
+    border-radius: 16px;
+
+    @media (max-width: $screen_sm) {
+      padding: 20px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 34px;
+    right: 32px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: url('../../images/close-dark.svg') center no-repeat;
+    background-size: 21px auto;
+    cursor: pointer;
+    z-index: 1;
+
+    @media (max-width: $screen_sm) {
+      top: 20px;
+      right: 16px;
+    }
+  }
+
+  &__title {
+    @include block();
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 35px;
+
+    @media (max-width: $screen_sm) {
+      font-size: 24px;
+      line-height: 28px;
+    }
+  }
+ 
+  &__manage {
+    @include block();
+    margin-top: 36px;
+
+    &-box {
+      @include flex();
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 59px;
+      border: 1px solid $color_gray_light;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 16px 0 rgba(143, 149, 178, 0.15);
+      user-select: none;
+      background-position: left 7px center;
+      background-repeat: no-repeat;
+      background-size: 24px auto;
+
+      &:not(:last-child) {
+        margin-bottom: 16px;
+      }
+
+      > span {
+        position: relative;
+        width: 100%;
+        padding: 0 39px;
+        font-size: 24px;
+        line-height: 31px;
+        background: url('../../images/manage-stay/arrow.svg') right 8px center no-repeat;
+        background-size: 24px auto;
+
+        @media (max-width: $screen_sm) {
+          font-size: 20px;
+          line-height: 26px;
+        }
+      }
+
+      &--reservation {
+        background-image: url('../../images/manage-stay/reservation.svg');
+      }
+
+      &--dates {
+        background-image: url('../../images/manage-stay/dates.svg');
+      }
+
+      &--category {
+        background-image: url('../../images/manage-stay/category.svg');
+      }
+
+      &--add {
+        background-image: url('../../images/manage-stay/add.svg');
+      }
+
+      &--cancel {
+        background-image: url('../../images/manage-stay/cancel.svg');
+      }
+    }
+  }
+
+  &__iconInf {
+    @include block();
+    padding-top: 49px;
+    background: url('../../images/check-mark-green.svg') top no-repeat;
+    background-size: 39px auto;
+    
+    span {
+      @include block();
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 35px;
+    }
+  }
+
+  &--done {
+    #{$bl}__block {
+      @include flex();
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 36px;
+      max-width: 438px;
+    }
+
+    .button {
+      margin-top: 35px;
+      width: 238px;
+    }
+  }
+
+  &.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+}

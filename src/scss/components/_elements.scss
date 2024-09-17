@@ -331,6 +331,10 @@
       }
     }
   }
+
+  &--change {
+    margin: 14px 0 25px 0;
+  }
 }
 
 .language {
@@ -827,6 +831,62 @@
 
     &:hover {
       text-decoration: underline;
+    }
+  }
+}
+
+
+
+.timeBlock  {
+  @include flex();
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 15px 16px 18px 16px;
+  background-color: #F1F1F1;
+
+  &__start {
+    @include flex();
+    flex-direction: column;
+  }
+
+  &__separator {
+    @include flex();
+    width: 20px;
+    height: 20px;
+    margin-top: -3px;
+    background: url('../../images/arrow-dark.svg') center no-repeat;
+    background-size: 20px auto;
+  }
+
+  &__end {
+    @include flex();
+    flex-direction: column;
+  }
+
+  &__title {
+    @include block();
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_gray_2;
+  }
+
+  &__value {
+    @include flex();
+    flex-direction: column;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 26px;
+
+    span, b {
+      font-weight: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    b {
+      color: $color_green;
     }
   }
 }

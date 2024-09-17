@@ -1,6 +1,8 @@
 .footer {
   @include block();
   background-color: $color_white;
+  margin-top: auto;
+  margin-bottom: 0;
 
   &__cont {
     @include flex();

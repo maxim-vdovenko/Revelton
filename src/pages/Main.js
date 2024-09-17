@@ -11,7 +11,11 @@ import imgParking from '../img/extra-services/parking.png';
 import imgBreakfast from '../img/extra-services/breakfast.png';
 import imgAccommodation from '../img/extra-services/pet-accommodation.png';
 
+import { ModalManageStay } from '../components/Modals';
+
 const Main = () => {
+  const [activeManageStay, setActiveManageStay] = useState(false);
+
   return (
     <>
       <Header />
@@ -37,7 +41,7 @@ const Main = () => {
                 </div>
 
                 <div className="home__top-right">
-                  <span className="button button--tertiary">Manage your stay</span>
+                  <button className="button button--tertiary" onClick={() => setActiveManageStay(true)}>Manage your stay</button>
                 </div>
 
               </div>
@@ -327,6 +331,12 @@ const Main = () => {
         </div>
 
       </section>
+
+
+      <ModalManageStay 
+        activeManageStay={activeManageStay}
+        setActiveManageStay={setActiveManageStay}
+      />
 
       <Footer />
     </>

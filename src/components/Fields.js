@@ -105,7 +105,7 @@ const SelectField = ({...props}) => {
 
   return (
     <div className="input-field">
-      <span className="input-field__title">Citizenship<sup>*</sup></span>
+      <span className="input-field__title">{props.title}{props.required ? <sup>*</sup> : false}</span>
       <div className="input-field__block">
 
         <Select 
@@ -116,7 +116,7 @@ const SelectField = ({...props}) => {
           isClearable={true}
           className="input-field__select" 
           classNamePrefix="input-field"
-          placeholder="Country" 
+          placeholder={props.placeholder} 
           options={props.options} 
           onChange={(e) => props.setValue(e ? e.label : null)}
         />

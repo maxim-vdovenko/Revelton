@@ -1,0 +1,255 @@
+.availability-wrapper {
+  @include block();
+  margin: 41px 0; 
+
+  .availability {
+    &:not(:last-child) {
+      margin-bottom: 40px;
+    }
+  }
+}
+
+
+
+
+.availability {
+  @include block();
+  border-radius: 8px;
+  box-shadow: 0 8px 16px 0 rgba(143, 149, 178, 0.15);
+  overflow: hidden;
+  padding: 0 16px 8px 16px;
+
+  &__slider {
+    @include block();
+    overflow: hidden;
+    margin: 0 -16px !important;
+
+    &-prev, &-next {
+      position: absolute;
+      top: 50%;
+      margin-top: -12px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      z-index: 1;
+      opacity: 0;
+      transition: background-color 0.15s ease-in-out;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      &.active {
+        opacity: 1;
+        cursor: pointer;
+      }
+    }
+
+    &-prev {
+      left: 6px;
+      background: url('../../images/arrow-slider-left-white.svg') left 6px center no-repeat rgba(255, 255, 255, 0.2);
+      background-size: auto 18px;
+    }
+
+    &-next {
+      right: 6px;
+      background: url('../../images/arrow-slider-right-white.svg') right 6px center no-repeat rgba(255, 255, 255, 0.2);
+      background-size: auto 18px;
+    }
+
+    &-block {
+      position: relative;
+    }
+
+    &-cont {
+      position: relative;
+    }
+
+    &-img {
+      @include block();
+      height: 154px;
+
+      img {
+        @include block();
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &__address {
+    @include block();
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color_gray_2;
+  }
+
+  &__info {
+    @include flex();
+    margin-top: 8px;
+
+    &-box {
+      @include inline_flex();
+      min-width: 40px;
+      height: 32px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background-color: $color_gray_light;
+
+      &:not(:last-child) {
+        margin-right: 8px;
+      }
+
+      &:before {
+        @include inline_block();
+        width: 24px;
+        height: 24px;
+        content: '';
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100% auto;
+      }
+
+      span {
+        @include inline_block();
+        margin: 0 10px;
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      &--sizes {
+        &:before {
+          background-image: url('../../images/sizes-dark.svg');
+          background-size: 20px auto;
+        }
+      }
+
+      &--tv {
+        &:before {
+          background-image: url('../../images/tv-dark.svg');
+          background-size: 20px auto;
+        }
+      }
+
+      &--sofa {
+        &:before {
+          background-image: url('../../images/sofa-dark.svg');
+          background-size: 22px auto;
+          background-position: center top 5px;
+        }
+      }
+
+      &--bath {
+        &:before {
+          background-image: url('../../images/bath-dark.svg');
+          background-size: 22px auto;
+          background-position: center top 2px;
+        }
+      }
+    }
+  }
+
+  &__title {
+    @include block();
+    margin-top: 14px;
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  &__price {
+    @include flex();
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 5px;
+
+    &-box {
+      @include flex();
+      align-items: flex-end;
+      color: $color_gray_2;
+
+      b {
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 36px;
+        color: inherit;
+      }
+
+      span {
+        position: relative;
+        top: -2px;
+        margin-left: 6px;
+        font-size: 20px;
+        line-height: 26px;
+        color: inherit;
+      }
+    }
+
+    .peopleIcons {
+      position: relative;
+    }
+  }
+
+  &__informer {
+    @include inline_flex();
+    align-items: center;
+    margin-top: 10px;
+    min-height: 18px;
+    padding: 0 6px;
+    background-color: #FFF4CC;
+    font-size: 14px;
+    line-height: 18px;
+
+    b {
+      margin-left: 4px;
+      font-weight: 700;
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+
+  &__text {
+    position: relative;
+    overflow: hidden;
+    transition: height .25s ease-in-out;
+
+    &-cont {
+      @include block();
+      padding: 15px 0;
+
+      P {
+        font-size: 14px;
+        line-height: 18px;
+        color: #000;
+      }
+    }
+  }
+
+  &__body {
+    @include flex();
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+
+    &-unit {
+      position: relative;
+    }
+  }
+
+  &.selected {
+    border: 1px solid $color_green;
+
+    &:after {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 100px;
+      background: url('../../images/check-mark-green.svg') center no-repeat #fff;
+      content: '';
+      z-index: 1;
+    }
+  }
+}

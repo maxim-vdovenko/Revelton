@@ -7,6 +7,10 @@ import StepGuestDetails from './pages/StepGuestDetails';
 import StepExtraServices from './pages/StepExtraServices';
 import StepCompleted from './pages/StepCompleted';
 
+import ReservationDetails from './pages/ReservationDetails';
+import ChangeDates from './pages/ChangeDates';
+import ChangeCategory from './pages/ChangeCategory';
+
 const App = () => {
   const location = useLocation();
   const [homePage, setHomePage] = useState('');
@@ -25,6 +29,10 @@ const App = () => {
         <Route path="/step-guest-details" element={<StepGuestDetails />} />
         <Route path="/step-extra-services" element={<StepExtraServices />} />
         <Route path="/step-completed" element={<StepCompleted />} />
+
+        <Route path="/reservation-details" element={<ReservationDetails />} />
+        <Route path="/change-dates" element={<ChangeDates />} />
+        <Route path="/change-category" element={<ChangeCategory />} />
       </Routes>
 
     </main>
