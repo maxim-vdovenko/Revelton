@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-
+import { ChatWidget } from './components/ChatWidget';
+import { Helmet } from "react-helmet";
 
 import Main from './pages/Main';
 import StepContactInfo from './pages/StepContactInfo';
@@ -14,17 +15,19 @@ import ChangeCategory from './pages/ChangeCategory';
 import AddGuest from './pages/AddGuest';
 import CancelReservation from './pages/CancelReservation';
 
-
 const App = () => {
   const location = useLocation();
   const [homePage, setHomePage] = useState('');
   const [language, setLanguage] = useState('EN');
+  const [lang, setLang] = useState(null);
 
-/*
-ca8b034e-2de7-41cf-afe8-b01a00d8e9e2
-ca8b034e2de741cfafe8b01a00d8e9e2
-*/
+  useEffect(() => {
+    setLang(ChatWidget(language))
+  }, []);
 
+  useEffect(() => {
+    setLang(ChatWidget(language))
+  }, [language]);
 
   useEffect(() => {
     const url = location.pathname;
@@ -32,52 +35,103 @@ ca8b034e2de741cfafe8b01a00d8e9e2
   }, [location]);
 
   return (
-    <main className={`main ${homePage}`}>
-      
-      <Routes>
-        <Route path="/" element={<Main
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/step-contact-information" element={<StepContactInfo 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/step-guest-details" element={<StepGuestDetails 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/step-extra-services" element={<StepExtraServices 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/step-completed" element={<StepCompleted 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/reservation-details" element={<ReservationDetails 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/change-dates" element={<ChangeDates 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/change-category" element={<ChangeCategory 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/add-guest" element={<AddGuest 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-        <Route path="/cancel-reservation" element={<CancelReservation 
-          language={language}
-          setLanguage={setLanguage}
-        />} />
-      </Routes>
+    <>
+      <Helmet onChangeClientState={language => {
+        const script = document.createElement('script');
+        script.className = 'script-language';
+        script.type = 'text/javascript';
+        script.innerHTML = lang;
 
-    </main>
+        const head = document.getElementsByTagName('head')[0];
+        const body = document.getElementsByTagName('body')[0];
+
+        const jsList = head.querySelectorAll('[src="https://web-messenger.bookboost.io/bookboost.4.0.1.min.js"]');
+        const linkList = body.querySelectorAll('[href="https://web-messenger.bookboost.io/bookboost.4.0.1.css"]');
+
+        const iframeList = body.querySelectorAll('#web-messenger-container');
+        const scriptList = head.querySelectorAll('.script-language');
+
+        if (jsList.length) {
+          jsList.forEach(element => {
+            head.removeChild(element)
+          })
+        }
+
+        if (linkList.length) {
+          linkList.forEach(element => {
+            body.removeChild(element)
+          })
+        }
+
+        if (iframeList.length) {
+          iframeList.forEach(element => {
+            body.removeChild(element)
+          })
+        }
+
+        if (scriptList.length) {
+          scriptList.forEach(element => {
+            head.removeChild(element)
+          })
+        }
+
+        if (!scriptList.length) {
+          setTimeout(() => {
+            head.appendChild(script);
+          }, 10);
+        }
+  
+      }}>
+        <title>Revelton</title>
+      </Helmet>
+
+      <main className={`main ${homePage}`}>
+        
+        <Routes>
+          <Route path="/" element={<Main
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/step-contact-information" element={<StepContactInfo 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/step-guest-details" element={<StepGuestDetails 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/step-extra-services" element={<StepExtraServices 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/step-completed" element={<StepCompleted 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/reservation-details" element={<ReservationDetails 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/change-dates" element={<ChangeDates 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/change-category" element={<ChangeCategory 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/add-guest" element={<AddGuest 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/cancel-reservation" element={<CancelReservation 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+        </Routes>
+
+      </main>
+    </>
   );
 }
 
