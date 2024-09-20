@@ -504,6 +504,8 @@
   }
 
   &__select {
+    z-index: 2;
+
     #{$input}__control {
       border: 1px solid $color_gray;
       box-shadow: none;

@@ -21,6 +21,25 @@ const App = () => {
   const [language, setLanguage] = useState('EN');
   const [lang, setLang] = useState(null);
 
+  // useEffect(() => {
+  //   const title = 'ReveltonStudiosFrantiskovyLazne1';
+  //   let titleNew = [];
+
+  //   title.split('').forEach((letter, index) => {
+  //     if (letter === letter.toUpperCase() && index) {
+  //       titleNew.push(' ' + letter)
+  //     } else {
+  //       titleNew.push(letter)
+  //     }
+  //   })
+
+  //   titleNew = titleNew.join('');
+
+  //   console.log( title)
+  //   console.log( titleNew )
+
+  // }, []);
+
   useEffect(() => {
     setLang(ChatWidget(language))
   }, []);
