@@ -280,6 +280,30 @@
     color: $color_gray_2;
   }
 
+  > blockquote {
+    @include block(center);
+    padding: 8px;
+    margin: 10px -8px -12px -8px;
+    background-color: $color_red_light;
+    font-size: 18px;
+    line-height: 23px;
+
+    a {
+      font-size: inherit;
+      line-height: inherit;
+      text-decoration: none;
+      color: $color_blue;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .input-field {
+    margin: 24px -8px 0 -8px;
+  }
+
   &--left {
     > h2, > h3, > p {
       text-align: left;
