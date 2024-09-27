@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom';
 import ReactPlayer from 'react-player';
 
 const ModalManageStay = ({...props}) => {
- 
   return (
     <div className={`popup ${props.activeManageStay ? 'active' : ''}`} onClick={() => props.setActiveManageStay(false)}>
 
@@ -44,7 +43,6 @@ const ModalManageStay = ({...props}) => {
 }
 
 const ModalDone = ({...props}) => {
-
   return (
     <div className={`popup popup--done ${props.activeDone ? 'active' : ''}`} onClick={() => props.setActiveDone(false)}>
       <div className="popup__block" onClick={e => e.stopPropagation()}>
@@ -56,7 +54,6 @@ const ModalDone = ({...props}) => {
 }
 
 const ModalVideo = ({...props}) => {
-
   return (
     <div className={`popup popup--video ${props.activeVideo ? 'active' : ''}`} onClick={() => props.setActiveVideo(false)}>
       <div className="popup__block" onClick={e => e.stopPropagation()}>
@@ -86,4 +83,106 @@ const ModalVideo = ({...props}) => {
   )
 }
 
-export { ModalManageStay, ModalDone, ModalVideo };
+const ModalParking = ({...props}) => {
+  return (
+    <div className={`popup`}>
+      <div className="popup__block">
+
+        <button className="popup__close" />
+        <span className="popup__title">Parking</span>
+
+        <div className="popup__content">
+          <p>Parking is located next to the hotel. Please note that the total price is calculated per parking spot for the entire duration of your stay. If you require parking for fewer nights, feel free to reach out to us in the chat</p>
+        </div>
+
+        <div className="popup__button">
+          <button className="button button--tertiary">back</button>
+          <button className="button button--secondary">Order now</button>
+        </div>
+
+      </div> 
+    </div> 
+  )
+}
+
+const ModalPet = ({...props}) => {
+  return (
+    <div className={`popup`}>
+      <div className="popup__block">
+
+        <button className="popup__close" />
+        <span className="popup__title">Pet accommodation</span>
+
+        <div className="popup__content">
+          <p>Pets are welcome to stay with us! <br /> Planning to bring your furry friend along? To request the pet accommodation, please tell us a bit more about your pet, and we'll do our best to accommodate both of you</p>
+          <p>Please, tell us more about your pet (breed, size)</p>
+        </div>
+
+        <div className="popup__field">
+          <textarea className="popup__field-textarea" placeholder="Your text" />
+        </div>
+
+        <div className="popup__button">
+          <button className="button button--tertiary">back</button>
+          <button className="button button--secondary">Order now</button>
+        </div>
+
+      </div> 
+    </div> 
+  )
+}
+
+const ModalBuffet = ({...props}) => {
+  return (
+    <div className={`popup`}>
+      <div className="popup__block">
+
+        <button className="popup__close" />
+        <span className="popup__title">Buffet breakfast</span>
+
+        <div className="popup__content">
+          <p>Served daily from 7:00 to 10:00.</p>
+
+          <ul className="popup__content-buffet">
+            <li>Breakfast includes</li>
+            <li>🥪 cold cuts,</li>
+            <li>🍳 hot dishes,</li>
+            <li>☕️ coffee and tea to get energy for a day ahead.</li>
+          </ul>
+
+          <p>❗️Note, that the cost is not included in the accommodation rate and is charged separately.</p>
+        </div>
+
+        <div className="popup__button">
+          <button className="button button--tertiary">back</button>
+          <button className="button button--secondary">Order now</button>
+        </div>
+
+      </div> 
+    </div> 
+  )
+}
+
+const ModalSuccess = ({...props}) => {
+  return (
+    <div className={`popup popup--info`}>
+      <div className="popup__block">
+
+        <div className="step__checkIcon" />
+
+        <div className="titleBlock">
+          <h2>Success!</h2>
+          <p>Your changes have been successfully saved</p>
+          <p>If you have any questions or need assistance, please contact our support team</p>
+        </div>
+
+        <div className="step__button step__button--narrow">
+          <NavLink className="button" to="/">Back to My stay</NavLink>
+        </div>
+
+      </div> 
+    </div> 
+  )
+}
+
+export { ModalManageStay, ModalDone, ModalVideo, ModalParking, ModalPet, ModalBuffet, ModalSuccess };

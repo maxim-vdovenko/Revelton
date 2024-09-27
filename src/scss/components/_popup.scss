@@ -192,6 +192,81 @@
     }
   }
 
+  &__content {
+    $content: &;
+    @include block();
+    margin-top: 34px;
+
+    P {
+      font-size: 20px;
+      line-height: 26px;
+
+      &:not(:last-child) {
+        margin-bottom: 32px;
+      }
+    }
+
+    ul {
+      @include block();
+      margin-bottom: 32px;
+
+      li {
+        @include block();
+        font-size: 20px;
+        line-height: 26px;
+      }
+    }
+
+    #{$content}-buffet {
+      margin: -6px 0 26px 0;
+    }
+  }
+
+  &__field {
+    @include block();
+    margin-top: 16px;
+
+    &-textarea {
+      @include block();
+      max-width: 100%;
+      min-width: 100%;
+      min-height: 84px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background-color: $color_white;
+      border: 1px solid $color_gray;
+      font-size: 18px;
+      line-height: 23px;
+      color: $color_gray;
+    }
+  }
+
+  &__button {
+    @include flex();
+    margin: 32px -12px 0 -12px;
+
+    @media (max-width: $screen_sm) {
+      flex-direction: column;
+      margin: 32px 0 0 0;
+    }
+
+    .button {
+      flex: 1;
+      margin: 0 12px;
+
+      @media (max-width: $screen_sm) {
+        display: block;
+        flex: none;
+        width: 100%;
+        margin: 0;
+
+        &:not(:last-child) {
+          margin-bottom: 10px;
+        }
+      }
+    }
+  }
+
   &--done {
     #{$bl}__block {
       @include flex();
@@ -205,6 +280,36 @@
     .button {
       margin-top: 35px;
       width: 238px;
+    }
+  }
+
+  &--info {
+    #{$bl}__block {
+      padding: 38px 32px 32px 32px;
+  
+      @media (max-width: $screen_sm) {
+        padding: 20px;
+      }
+    }
+
+    .step__checkIcon {
+      margin-bottom: 45px;
+    }
+
+    .titleBlock {
+      p {
+        &:not(:last-child) {
+          margin-bottom: 35px;
+        }
+      }
+    }
+
+    .step__button  {
+      margin-top: 33px;
+
+      .button {
+        max-width: 193px;
+      }
     }
   }
 
