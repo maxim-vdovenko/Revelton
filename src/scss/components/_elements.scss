@@ -114,6 +114,18 @@
   }
 }
 
+.link {
+  @include inline_block();
+  font-size: 14px;
+  line-height: 18px;
+  color: $color_blue;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .checkButton {
   @include inline_block();
 
@@ -320,6 +332,26 @@
   &--indent {
     > p {
       margin-top: 23px;
+    }
+  }
+}
+
+.titleWrapper {
+  @include block();
+  background-color: $color_white;
+
+  &__block {
+    @include flex();
+    flex-direction: column;
+    min-height: 101px;
+    padding: 16px 0;
+
+    h1, h2 {
+      margin-top: auto;
+      margin-bottom: 3px;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 36px;
     }
   }
 }
@@ -868,7 +900,6 @@
 }
 
 
-
 .timeBlock  {
   @include flex();
   align-items: center;
@@ -919,6 +950,76 @@
 
     b {
       color: $color_green;
+    }
+  }
+}
+
+
+.navigation-menu {
+  @include block();
+  max-width: 896px;
+  border-bottom: 1px solid $color_gray_light;
+
+  @media (max-width: $screen_md) {
+    border-bottom-color: transparent;
+  }
+
+  &__list {
+    @include flex();
+
+    @media (max-width: $screen_md) {
+      flex-wrap: wrap;
+    }
+
+    li {
+      @include flex();
+      top: 1px;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_gray;
+      border-bottom: 2px solid transparent;
+      user-select: none;
+
+      &:not(:last-child) {
+        margin-right: 24px;
+
+        @media (max-width: $screen_md) {
+          margin-right: 12px;
+        }
+      }
+
+      &.active {
+        border-bottom-color: $color_green;
+        color: $color_green;
+
+        span {
+          font-weight: 700;
+        }
+
+        b {
+          font-weight: 700;
+        }
+      }
+    }
+
+    span {
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      padding: 10px;
+      cursor: pointer;
+
+      @media (max-width: $screen_md) {
+        padding: 8px;
+      }
+    }
+
+    b {
+      margin-left: 7px;
+      font-weight: 400;
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
     }
   }
 }

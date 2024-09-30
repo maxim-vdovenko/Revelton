@@ -122,4 +122,137 @@
       }
     }
   }
+
+  &-section {
+    @include block();
+    padding: 29px 0 80px 0;
+  }
+
+  &-block {
+    @include flex();
+    margin: 16px -16px 0 -16px;
+
+    @media (max-width: $screen_md) {
+      display: block;
+      margin: 16px 0 0 0;
+    }
+
+    &__box {
+      position: relative;
+      width: 33.33%;
+      padding: 0 16px;
+
+      @media (max-width: $screen_md) {
+        width: 100%;
+        padding: 0;
+
+        &:not(:last-child) {
+          margin-bottom: 16px;
+        }
+      }
+    }
+  }
+
+  &-cont {
+    @include flex();
+    flex-direction: column;
+    min-height: 419px;
+    background-color: $color_white;
+    padding: 0 16px 8px 16px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px 0 rgba(143, 149, 178, .15);
+
+    @media (max-width: $screen_md) {
+      min-height: auto;
+    }
+
+    &__img {
+      @include block();
+      height: 190px;
+      margin: 0 -16px;
+
+      > img {
+        @include block();
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+    }
+
+    &__head {
+      @include flex();
+      justify-content: space-between;
+      margin: 6px 0 10px 0;
+
+      &-unit {
+        @include flex();
+        flex-direction: column;
+      }
+    }
+
+    &__title {
+      @include block();
+      max-width: 210px;
+      font-size: 24px;
+      line-height: 31px;
+    }
+
+    &__price {
+      @include block(right);
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 26px;
+    }
+
+    &__info {
+      @include block(right);
+      margin-top: -3px;
+      max-width: 95px;
+      font-size: 10px;
+      line-height: 13px;
+    }
+
+    &__text {
+      $text: &;
+      @include block();
+
+      &-cont {
+        @include block();
+      }
+
+      p {
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      &--see {
+        overflow: hidden;
+        height: 0;
+        transition: height .25s ease-in-out;
+      }
+    }
+
+    &__details {
+      @include block();
+      margin-top: 6px;
+    }
+
+    &__body {
+      @include flex();
+      justify-content: space-between;
+      margin-top: auto;
+      margin-bottom: 0;
+      padding-top: 16px;
+
+      &-unit {
+        @include flex();
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  }
 }
+
+
+

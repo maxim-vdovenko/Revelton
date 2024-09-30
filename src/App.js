@@ -14,6 +14,8 @@ import ChangeDates from './pages/ChangeDates';
 import ChangeCategory from './pages/ChangeCategory';
 import AddGuest from './pages/AddGuest';
 import CancelReservation from './pages/CancelReservation';
+import Recommendations from './pages/Recommendations';
+import Information from './pages/Information';
 
 const App = () => {
   const location = useLocation();
@@ -144,6 +146,14 @@ const App = () => {
             setLanguage={setLanguage}
           />} />
           <Route path="/cancel-reservation" element={<CancelReservation 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/recommendations" element={<Recommendations 
+            language={language}
+            setLanguage={setLanguage}
+          />} />
+          <Route path="/information" element={<Information 
             language={language}
             setLanguage={setLanguage}
           />} />

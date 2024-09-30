@@ -1,0 +1,165 @@
+.information {
+  @include block();
+  padding: 29px 0 80px 0;
+
+  &__block {
+    @include flex();
+    margin-top: 16px;
+    padding-right: 65px;
+
+    @media (max-width: $screen_xl) {
+      padding-right: 0;
+    }
+
+    @media (max-width: $screen_md) {
+      display: block;
+    }
+
+    &-side {
+      position: relative;
+      width: 50%;
+
+      &:first-child {
+        padding-right: 16px;
+      }
+
+      &:last-child {
+        padding-left: 16px;
+      }
+
+      @media (max-width: $screen_md) {
+        width: 100%;
+
+        &:first-child {
+          padding-right: 0;
+          margin-bottom: 16px;
+        }
+  
+        &:last-child {
+          padding-left: 0;
+        }
+      }
+    }
+  }
+
+  &__box {
+    @include block();
+    padding: 5px 50px 8px 8px;
+    border-radius: 8px;
+    border: 1px solid $color_gray_light;
+    background-color: $color_white;
+
+    &:not(:last-child) {
+      margin-bottom: 16px;
+    }
+
+    &-icon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 33px;
+      height: 33px;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+
+      &--cleaning {
+        background-image: url('../../images/cleaning-green.svg');
+      }
+
+      &--accessories {
+        background-image: url('../../images/stars-green.svg');
+      }
+
+      &--rubbish {
+        background-image: url('../../images/trash-can-green.svg');
+      }
+
+      &--smoking {
+        background-image: url('../../images/smoke-green.svg');
+      }
+
+      &--cozy {
+        background-image: url('../../images/in-hotel-green-2.svg');
+      }
+
+      &--kids {
+        background-image: url('../../images/kids-green.svg');
+      }
+
+      &--instructions {
+        background-image: url('../../images/instructions-green.svg');
+      }
+    }
+
+    &-title {
+      @include block();
+      margin-bottom: 9px;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 23px;
+    }
+
+    &-text {
+      @include block();
+
+      p {
+        font-size: 12px;
+        line-height: 16px;
+        color: $color_gray_2;
+
+        a {
+          font-size: inherit;
+          line-height: inherit;
+          text-decoration: none;
+          color: $color_blue;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+
+        &:not(:last-child) {
+          margin-bottom: 16px;
+        }
+      }
+
+      ul {
+        @include flex();
+        flex-wrap: wrap;
+        padding: 0 8px;
+        margin-bottom: -8px;
+
+        @media (max-width: $screen_xs) {
+          display: block;
+        }
+
+        li {
+          @include inline_block();
+          width: 50%;
+          padding-left: 11px;
+          margin-bottom: 8px;
+          font-size: 12px;
+          line-height: 16px;
+          color: $color_blue;
+
+          @media (max-width: $screen_xs) {
+            display: block;
+          }
+
+          &:before {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 3px;
+            height: 3px;
+            margin-top: -1px;
+            border-radius: 10px;
+            background-color: $color_blue;
+            content: '';
+          }
+        }
+      }
+    }
+  }
+}
