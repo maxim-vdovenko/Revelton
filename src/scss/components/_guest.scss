@@ -54,4 +54,24 @@
   &__addBox {
     position: relative;
   }
+
+  &__fields {
+    @include block();
+    margin: 23px 0 44px 0;
+
+    .titleBlock {
+      margin-bottom: 8px;
+    }
+
+    &-button {
+      @include flex();
+      justify-content: flex-end;
+      margin-top: -15px;
+
+      .button {
+        width: 100%;
+        max-width: 168px;
+      }
+    }
+  }
 }

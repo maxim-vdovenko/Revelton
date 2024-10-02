@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { InputMask, useMask } from '@react-input/mask';
 import Select from 'react-select'
+import { optionsCountry } from './AddonFunctions';
 
 const Field = ({...props}) => {
   const [error, setError] = useState(false);
@@ -11,6 +12,22 @@ const Field = ({...props}) => {
   const [inputMask, setInputMask] = useState('');
   const [value, setValue] = useState('');
 
+  const splitPhone = phone => {
+    let ph = [];
+    phone.split('').forEach((number, index) => {
+      ph.push(number)
+      if (index === 1) ph.push(' (');
+      if (index === 4) ph.push(') ');
+      if (index === 7 || index === 9) ph.push(' ');
+    });
+
+    return ph.join('');
+  }
+
+  const splitDate = (date, sp) => {
+    const dt = date.split(sp);
+    return `${dt[2]}-${dt[1]}-${dt[0]}`;
+  }
 
   useEffect(() => {
     if (!props.setValue) return;
@@ -20,6 +37,27 @@ const Field = ({...props}) => {
   useEffect(() => {
     if (validMask && error) props.setValue('');
   }, [error]);
+
+  useEffect(() => {
+    if (props.value && !props.mask) {
+      setValue(props.value);
+    }
+
+    if (props.value && props.mask) {
+      setValidMask(true);
+
+      if (props.dateInf) {
+        setValueMask(props.value);
+        props.setValue(splitDate(props.value, '/'));
+      } 
+
+      if (props.phoneInf) {
+        setValueMask(splitPhone(props.value));
+        props.setValue(props.value);
+      }
+    }
+  }, []);
+
 
 
   const inputRef = useMask({ mask: props.mask, replacement: props.replacement, onMask: e => {
@@ -38,7 +76,7 @@ const Field = ({...props}) => {
     if (props.dateInf) {
       if (e.detail.isValid) {
         const dateVal = (e.detail.value).replace(/\//gi, '-');
-        props.setValue(dateVal);
+        props.setValue(splitDate(dateVal, '-'));
       } else {
         props.setValue('');
       }
@@ -113,6 +151,8 @@ const SelectField = ({...props}) => {
           // openOnFocus={true}
           // autofocus={true}
           // menuIsOpen
+          // defaultInputValue={props.value}
+          defaultValue={optionsCountry.find(e => props.value === e.label)}
           isClearable={true}
           className="input-field__select" 
           classNamePrefix="input-field"
