@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import axios from 'axios';
 
+import { ModalConfirmation } from '../components/Modals';
 import { Field, SelectField } from '../components/Fields';
 import { optionsCountry } from '../components/AddonFunctions';
 
@@ -13,6 +14,8 @@ const StepGuestDetails = ({...props}) => {
   const domain = process.env.REACT_APP_DOMAIN;
   const mewsId = process.env.REACT_APP_MEWS_ID;
 
+  const [confirmation, setConfirmation] = useState(false);
+  const [confirmationDelete, setConfirmationDelete] = useState(false);
 
   const [quantity, setQuantity] = useState(0);
   const [allGuests, setAllGuests] = useState([]);
@@ -31,11 +34,9 @@ const StepGuestDetails = ({...props}) => {
   const [date, setDate] = useState(null);
   const [citizenship, setCitizenship] = useState(null);
 
-
   useEffect(() => {
     getAPIGuest();
   }, []);
-
 
   useEffect(() => {
     const leng = allGuests.length;
@@ -50,11 +51,16 @@ const StepGuestDetails = ({...props}) => {
     }
 
     setAvailableGuests(icons);
-  }, [quantity]);
+  }, [quantity, editCheck, addCheck, allGuests]);
 
-
-
-
+  useEffect(() => {
+    if (confirmationDelete) {
+      let deleteGuest = allGuests;
+      deleteGuest.splice(changesIndex, 1);
+      setAllGuests(deleteGuest);
+      postAPIGuest();
+    }
+  }, [confirmationDelete]);
 
   const getAPIGuest = async () => {
     const all = await axios.get(`${domain}/companions/${mewsId}`);
@@ -65,12 +71,30 @@ const StepGuestDetails = ({...props}) => {
     }
   }
 
-  const addAPIGuest = async () => {
-    // const add = await axios.get(`${domain}/companions/${mewsId}`);
-    
+  const postAPIGuest = async () => {
+    const url = `${domain}/companion/${mewsId}`
+    const bodyData = JSON.stringify({"companions": allGuests});
 
+    await axios({
+      method: 'post',
+      url: url, 
+      headers: {'Content-Type': 'application/json'},
+      data: bodyData
+    })
+    .then((response) => {
+
+      if (response.status === 200 && response.statusText === 'OK') {
+        if (response.data.companions.length) {
+          setAllGuests(response.data.companions);
+          setChangesIndex(null);
+          setEditCheck(false);
+          setAddCheck(false);
+          editFields(false);
+        };
+      }
+    }, error => console.log(error));
   }
-
+  
   const dateFormat = date => {
     const dt = date.split('-');
     return `${dt[2]}/${dt[1]}/${dt[0]}`;
@@ -123,24 +147,31 @@ const StepGuestDetails = ({...props}) => {
                     <div className="guestBlock__box">
                       {(!element.mainGuest ? <button className="icon icon--delete" onClick={() => {
 
-                        // const qt = guestsDelete;
-                        // qt.push(index)
-                        // setQuestsDelete(qt)
+
+                        // let deleteGuest = allGuests;
+                        // deleteGuest.splice(index, 1);
+                        // setAllGuests(deleteGuest);
+                        // postAPIGuest();
+
+                        setChangesIndex(index);
+                        setConfirmation(true);
+                        
+
+
 
                       }}/> : false)}
                       <button className="icon icon--edit" onClick={() => {
-         
                         if (editCheck && changesIndex === index) {
                           setChangesIndex(null);
                           setEditCheck(false);
                           editFields(false);
                         } else {
                           setChangesIndex(index);
+                          setAddCheck(false);
                           setEditCheck(false);
                           setTimeout(() => setEditCheck(true), 1);
                           editFields(true, index);
                         }
-
                       }} />
                     </div>
 
@@ -149,11 +180,12 @@ const StepGuestDetails = ({...props}) => {
               })}
 
 
-              {editCheck ? 
+              {editCheck || addCheck ? 
                 <div className="guestBlock__fields">
 
                   <div className="titleBlock titleBlock--left"><h4>
                     {editCheck ? `Edit ${!changesIndex ? 'Main Guest' : 'Guest ' + (changesIndex + 1)}` : ''}
+                    {addCheck ? `New guest` : ''}
                   </h4></div>
 
                   <Field 
@@ -177,7 +209,7 @@ const StepGuestDetails = ({...props}) => {
                   <Field 
                     title={'Phone number'}
                     required={true}
-                    mask={'+1 (___) ___ __ __'}
+                    mask={'+_ (___) ___ __ __'}
                     replacement={{ _: /\d/ }}
                     placeholder={'+0 000 000 00 00'}
                     phoneInf={true}
@@ -208,14 +240,37 @@ const StepGuestDetails = ({...props}) => {
                   <div className="guestBlock__fields-button">
                     <button 
                       className={`button ${checkFields() ? 'button--tertiary' : 'button--disabled'}`} 
-                      // disabled={!checkFields()} 
+                      disabled={!checkFields()} 
                       onClick={() => {
 
-                        console.log('name - ', name)
-                        console.log('surname - ', surname)
-                        console.log('phone - ', phone)
-                        console.log('date - ', date)
-                        console.log('citizenship - ', citizenship)
+                        if (editCheck && !addCheck) {
+                          let editGuest = allGuests;
+                          editGuest[changesIndex] = {
+                            mainGuest: allGuests[changesIndex].mainGuest,
+                            mewsId: allGuests[changesIndex].mewsId,
+                            firstName: name,
+                            lastName: surname,
+                            phoneNumber: phone,
+                            birthdate: date,
+                            nationalityCode: citizenship
+                          }
+                          setAllGuests(editGuest);
+                          postAPIGuest();
+                        } 
+
+                        if (!editCheck && addCheck) {
+                          let addGuest = allGuests;
+                          addGuest.push({
+                            mainGuest: false,
+                            firstName: name,
+                            lastName: surname,
+                            phoneNumber: phone,
+                            birthdate: date,
+                            nationalityCode: citizenship
+                          })
+                          setAllGuests(addGuest);
+                          postAPIGuest();
+                        } 
 
                     }}>Save</button>
                   </div>
@@ -226,38 +281,24 @@ const StepGuestDetails = ({...props}) => {
 
               <div className="guestBlock__add">
 
-
                 {allGuests.length ? 
-                  // <div className="guestBlock__addBox">
-                  //   <span className={`button button--quaternary ${quantity >= guestData.length ? 'button--notActive' : ''}`} onClick={() => {
-                  //     if (quantity < guestData.length) {
-                  //       setQuantity(quantity + 1);
-                  //     }
-                  //   }}>+ add guest</span>
-                  // </div>
-
-              
-
                   <div className="guestBlock__addBox">
                     <button 
-                      className={`button button--quaternary ${(quantity <= allGuests.length || editCheck) ? 'button--notActive' : ''}`} 
-                      disabled={(quantity <= allGuests.length || editCheck) ? true : false} 
+                      className={`button button--quaternary ${(quantity <= allGuests.length || editCheck || addCheck) ? 'button--notActive' : ''}`} 
+                      disabled={(quantity <= allGuests.length || editCheck || addCheck) ? true : false} 
                       onClick={() => {
              
                         console.log('+ add guest');
-                        
+
+                        setEditCheck(false);
+                        setAddCheck(true);
+
                     }}>+ add guest</button>
                   </div>
 
                 : false}
 
                 <div className="guestBlock__addBox">
-
-                  {/* <div className="peopleIcons">
-                    {guestData.map((element, index) => {
-                      return <div className={`peopleIcons__box ${quantity > index ? 'active' : ''}`} key={'people-' + index} />
-                    })}
-                  </div> */}
 
                   {quantity ?
                     <div className="peopleIcons">
@@ -305,6 +346,12 @@ const StepGuestDetails = ({...props}) => {
 
         </div>
       </section>
+
+      <ModalConfirmation 
+        confirmation={confirmation}
+        setConfirmation={setConfirmation}
+        setConfirmationDelete={setConfirmationDelete}
+      />
 
     </>
   );

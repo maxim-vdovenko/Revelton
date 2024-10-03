@@ -267,6 +267,21 @@
     }
   }
 
+  &__buttonDone {
+    @include block();
+    margin-top: 35px;
+
+    .button {
+      width: 238px;
+    }
+  }
+
+  &--small {
+    #{$bl}__block {
+      max-width: 438px;
+    }
+  }
+
   &--done {
     #{$bl}__block {
       @include flex();
@@ -275,11 +290,6 @@
       justify-content: center;
       padding-top: 36px;
       max-width: 438px;
-    }
-
-    .button {
-      margin-top: 35px;
-      width: 238px;
     }
   }
 

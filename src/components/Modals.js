@@ -47,7 +47,9 @@ const ModalDone = ({...props}) => {
     <div className={`popup popup--done ${props.activeDone ? 'active' : ''}`} onClick={() => props.setActiveDone(false)}>
       <div className="popup__block" onClick={e => e.stopPropagation()}>
         <div className="popup__iconInf"><span>{props.title}</span></div>
-        <button className="button button--tertiary" onClick={() => props.setActiveDone(false)}>Ok</button>
+        <div className="popup__buttonDone">
+          <button className="button button--tertiary" onClick={() => props.setActiveDone(false)}>Ok</button>
+        </div>
       </div>
     </div> 
   )
@@ -185,4 +187,26 @@ const ModalSuccess = ({...props}) => {
   )
 }
 
-export { ModalManageStay, ModalDone, ModalVideo, ModalParking, ModalPet, ModalBuffet, ModalSuccess };
+const ModalConfirmation = ({...props}) => {
+  return (
+    <div className={`popup popup--small ${props.confirmation ? 'active' : ''}`}>
+      <div className="popup__block">
+
+        <div className="titleBlock">
+          <p>Are you sure you want to remove this guest?</p>
+        </div>
+
+        <div className="popup__button">
+          <button className="button button--secondary" onClick={() => {
+            props.setConfirmationDelete(true);
+            props.setConfirmation(false);
+          }}>Confirm</button>
+          <button className="button" onClick={() => props.setConfirmation(false)}>Cancel</button>
+        </div>
+
+      </div> 
+    </div> 
+  )
+}
+
+export { ModalManageStay, ModalDone, ModalVideo, ModalParking, ModalPet, ModalBuffet, ModalSuccess, ModalConfirmation };
