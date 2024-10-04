@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import axios from 'axios';
 
-import { ModalConfirmation } from '../components/Modals';
+import { ModalConfirmation, ModalDone } from '../components/Modals';
 import { Field, SelectField } from '../components/Fields';
 import { optionsCountry } from '../components/AddonFunctions';
 
@@ -14,6 +14,7 @@ const StepGuestDetails = ({...props}) => {
   const domain = process.env.REACT_APP_DOMAIN;
   const mewsId = process.env.REACT_APP_MEWS_ID;
 
+  const [activeSuccess, setActiveSuccess] = useState(false);
   const [confirmation, setConfirmation] = useState(false);
   const [confirmationDelete, setConfirmationDelete] = useState(false);
 
@@ -92,7 +93,10 @@ const StepGuestDetails = ({...props}) => {
     .then((response) => {
       if (response.status === 200 && response.statusText === 'OK') {
         if (response.data.companions.length) {
+
           console.log('Status send: OK');
+          onSuccessFn();
+       
           setAllGuests(response.data.companions);
           setChangesIndex(null);
           setEditCheck(false);
@@ -125,6 +129,11 @@ const StepGuestDetails = ({...props}) => {
   const checkFields = () => {
     return (name && surname && phone && date && citizenship) ? true : false;
   }
+
+  const onSuccessFn = () => {
+    setActiveSuccess(true);
+    setTimeout(() => setActiveSuccess(false), 2000);
+  };
 
   return (
     <>
@@ -353,6 +362,12 @@ const StepGuestDetails = ({...props}) => {
         confirmation={confirmation}
         setConfirmation={setConfirmation}
         setConfirmationDelete={setConfirmationDelete}
+      />
+
+      <ModalDone
+        title={'Data changed'} 
+        activeDone={activeSuccess}
+        setActiveDone={setActiveSuccess}
       />
 
     </>
