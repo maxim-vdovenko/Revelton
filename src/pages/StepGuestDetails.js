@@ -20,13 +20,12 @@ const StepGuestDetails = ({...props}) => {
   const [quantity, setQuantity] = useState(0);
   const [allGuests, setAllGuests] = useState([]);
   const [availableGuests, setAvailableGuests] = useState([]);
-
-
   const [changesIndex, setChangesIndex] = useState(null);
 
   const [editCheck, setEditCheck] = useState(false);
-  const [deleteCheck, setDeleteCheck] = useState(false);
   const [addCheck, setAddCheck] = useState(false);
+  const [errorSend, setErrorSend] = useState(null);
+  const [limiterClick, setLimiterClick] = useState(true);
 
   const [name, setName] = useState(null);
   const [surname, setSurname] = useState(null);
@@ -57,8 +56,8 @@ const StepGuestDetails = ({...props}) => {
     if (confirmationDelete) {
       let deleteGuest = allGuests;
       deleteGuest.splice(changesIndex, 1);
-      setAllGuests(deleteGuest);
-      postAPIGuest();
+      postAPIGuest(deleteGuest);
+      setConfirmationDelete(false);
     }
   }, [confirmationDelete]);
 
@@ -67,13 +66,22 @@ const StepGuestDetails = ({...props}) => {
     
     if (all.status === 200 && all.statusText === 'OK') {
       if (all.data.availableGuestsNumber) setQuantity(all.data.availableGuestsNumber);
-      if (all.data.companions.length) setAllGuests(all.data.companions);
+      if (all.data.companions.length) {
+        setAllGuests(all.data.companions);
+      }
     }
   }
 
-  const postAPIGuest = async () => {
+  const postAPIGuest = async (listGuests) => {
+    if (!limiterClick) return;
+    setLimiterClick(false);
+
     const url = `${domain}/companion/${mewsId}`
-    const bodyData = JSON.stringify({"companions": allGuests});
+    const list = listGuests.map(e => {
+      if (e.phoneNumber[0] === '+') return e;
+      else return {...e, phoneNumber: '+' + e.phoneNumber};
+    })
+    const bodyData = JSON.stringify({"companions": list});
 
     await axios({
       method: 'post',
@@ -82,17 +90,23 @@ const StepGuestDetails = ({...props}) => {
       data: bodyData
     })
     .then((response) => {
-
       if (response.status === 200 && response.statusText === 'OK') {
         if (response.data.companions.length) {
+          console.log('Status send: OK');
           setAllGuests(response.data.companions);
           setChangesIndex(null);
           setEditCheck(false);
           setAddCheck(false);
           editFields(false);
+          setErrorSend(null);
+          setLimiterClick(true);
         };
       }
-    }, error => console.log(error));
+    }, error => {
+      console.log(error);
+      setErrorSend(error.message);
+      setLimiterClick(true);
+    });
   }
   
   const dateFormat = date => {
@@ -147,18 +161,9 @@ const StepGuestDetails = ({...props}) => {
                     <div className="guestBlock__box">
                       {(!element.mainGuest ? <button className="icon icon--delete" onClick={() => {
 
-
-                        // let deleteGuest = allGuests;
-                        // deleteGuest.splice(index, 1);
-                        // setAllGuests(deleteGuest);
-                        // postAPIGuest();
-
                         setChangesIndex(index);
                         setConfirmation(true);
                         
-
-
-
                       }}/> : false)}
                       <button className="icon icon--edit" onClick={() => {
                         if (editCheck && changesIndex === index) {
@@ -209,9 +214,9 @@ const StepGuestDetails = ({...props}) => {
                   <Field 
                     title={'Phone number'}
                     required={true}
-                    mask={'+_ (___) ___ __ __'}
+                    mask={'_ (___) ___ __ __'}
                     replacement={{ _: /\d/ }}
-                    placeholder={'+0 000 000 00 00'}
+                    placeholder={'0 000 000 00 00'}
                     phoneInf={true}
                     value={phone}
                     setValue={setPhone}
@@ -244,8 +249,8 @@ const StepGuestDetails = ({...props}) => {
                       onClick={() => {
 
                         if (editCheck && !addCheck) {
-                          let editGuest = allGuests;
-                          editGuest[changesIndex] = {
+                          let edit = allGuests;
+                          edit[changesIndex] = {
                             mainGuest: allGuests[changesIndex].mainGuest,
                             mewsId: allGuests[changesIndex].mewsId,
                             firstName: name,
@@ -254,30 +259,31 @@ const StepGuestDetails = ({...props}) => {
                             birthdate: date,
                             nationalityCode: citizenship
                           }
-                          setAllGuests(editGuest);
-                          postAPIGuest();
+                          postAPIGuest(edit);
                         } 
 
                         if (!editCheck && addCheck) {
-                          let addGuest = allGuests;
-                          addGuest.push({
+                          postAPIGuest([...allGuests, {
                             mainGuest: false,
                             firstName: name,
                             lastName: surname,
                             phoneNumber: phone,
                             birthdate: date,
                             nationalityCode: citizenship
-                          })
-                          setAllGuests(addGuest);
-                          postAPIGuest();
+                          }]);
                         } 
 
                     }}>Save</button>
                   </div>
 
+                  <div className="guestBlock__message">
+                    {errorSend ? 
+                      <p className="guestBlock__message-error">{errorSend}</p>
+                    : false}
+                  </div>
+
                 </div>
               : false}
-
 
               <div className="guestBlock__add">
 
@@ -287,12 +293,8 @@ const StepGuestDetails = ({...props}) => {
                       className={`button button--quaternary ${(quantity <= allGuests.length || editCheck || addCheck) ? 'button--notActive' : ''}`} 
                       disabled={(quantity <= allGuests.length || editCheck || addCheck) ? true : false} 
                       onClick={() => {
-             
-                        console.log('+ add guest');
-
                         setEditCheck(false);
                         setAddCheck(true);
-
                     }}>+ add guest</button>
                   </div>
 

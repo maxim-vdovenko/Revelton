@@ -61,6 +61,17 @@
     margin-top: 24px;
   }
 
+  &__message {
+    @include block();
+
+    p {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 18px;
+      color: $color_red;
+    }
+  }
+
   &__addBox {
     position: relative;
   }

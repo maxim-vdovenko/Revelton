@@ -14,11 +14,13 @@ const Field = ({...props}) => {
 
   const splitPhone = phone => {
     let ph = [];
-    phone.split('').forEach((number, index) => {
+    const list = phone[0] === '+' ? phone.split('').splice(1, phone.length) : phone.split('');
+
+    list.forEach((number, index) => {
       ph.push(number)
-      if (index === 1) ph.push(' (');
-      if (index === 4) ph.push(') ');
-      if (index === 7 || index === 9) ph.push(' ');
+      if (index === 0) ph.push(' (');
+      if (index === 3) ph.push(') ');
+      if (index === 6 || index === 8) ph.push(' ');
     });
 
     return ph.join('');
