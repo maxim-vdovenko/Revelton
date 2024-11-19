@@ -224,6 +224,18 @@
       p {
         font-size: 12px;
         line-height: 16px;
+        margin-bottom: 6px;
+      }
+      
+      a {
+        font-size: inherit;
+        line-height: inherit;
+        color: $color_blue;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
 
       &--see {

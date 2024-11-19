@@ -69,7 +69,11 @@ const Recommendations = ({...props}) => {
 
                 <div className={`recommendations-cont__text recommendations-cont__text--see ${openText ? 'open' : ''}`} style={{height: textHeight + 'px'}}>
                   <div className="recommendations-cont__text-cont">
-                    <p>Moser crystal glass is famous for its excellent quality and is known throughout the world as «royal glass». In the museum, you can see with your own eyes how the famous glass is made, and also buy one of them as a souvenir!</p>
+                    <p>✔️ Moreover, as a guest of Revelton Aparthotel in Karlovy Vary, you’re entitled to an exclusive discount on tickets to the Moser Glassworks & Museum.</p>
+                    <p>How to get your discount: It’s simple! Show your booking confirmation at the museum’s ticket counter and get a ticket discount.</p>
+                    <p>We recommend booking your museum tickets in advance.You can book your tickets through the following options:</p> 
+                    <p>+420 353 416 242</p>
+                    <p><a href='#'>museum@moser.com</a></p>
                   </div>
                 </div>
 
