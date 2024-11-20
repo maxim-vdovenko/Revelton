@@ -36,8 +36,6 @@ const Main = ({...props}) => {
   const [copyData, setCopyData] = useState(null);
 
 
-
-
   useEffect(() => {
     getAPI_ReservationInfo();
   }, []);
@@ -52,8 +50,6 @@ const Main = ({...props}) => {
 
     setData(infoData);
     
-   
-
     const addressInfo = hotelInformation.find(e => e.id === infoData.hotelTitle);
     setHotelInfo(addressInfo);
     setHotelName(addressInfo.name);
@@ -61,31 +57,44 @@ const Main = ({...props}) => {
     setHotelFloor('apartmentFloor' in dataOriginal ? dataOriginal.apartmentFloor : '-');
     setHotelApartment('apartmentNumber' in dataOriginal ? dataOriginal.apartmentNumber : '-');
 
-    console.log( hotelInfo )
- 
-
-
+    // console.log( dataOriginal )
+    // console.log( hotelInfo )
 
   }, [dataOriginal]);
-
-
-
 
 
   const getAPI_ReservationInfo = async () => {
     const tokenValue = getQueryParameter('token');
     setToken(tokenValue);
 
-    const info = await axios.get(`${domain}/reservation/${tokenValue}`);
+    await axios({
+      method: 'get',
+      url: `${domain}/reservation/${tokenValue}`
+    })
+    .then((response) => {
 
-    if (info.status === 200 && info.statusText === 'OK') {
-      setDataOriginal(info.data);
-    }
+      if (response.status === 200) {
+        setDataOriginal(response.data);
+
+        console.log('response-------------------');
+        console.log( response )
+      }
+
+    }, error => {
+      console.log('error-------------------');
+      console.log(error);
+    });
+
+
+    // const info = await axios.get(`${domain}/reservation/${tokenValue}`)
+
+    // if (info.status === 200 && info.statusText === 'OK') {
+    //   setDataOriginal(info.data);
+    //   console.log( info )
+    // }
   }
 
-
-
-
+  
   const onCopyFn = () => {
     setActiveDone(true);
     setTimeout(() => setActiveDone(false), 1000);
