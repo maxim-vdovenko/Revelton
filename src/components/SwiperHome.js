@@ -3,11 +3,23 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Scrollbar } from 'swiper/modules';
 import 'swiper/css';
 
-import slider1 from '../img/home-slider/slider.png';
+import noPhoto from '../images/no-photo.svg';
 
 const SwiperHome = ({...props}) => {
   const [swiper, setSwiper] = useState(0);
   const [swiperIndex, setSwiperIndex] = useState('first');
+
+  const swiperSlideBlock = (img, addClass) => {
+    return (
+      <SwiperSlide>
+        <div className="home__slider-block">
+          <div className="home__slider-cont">
+            <picture className={`home__slider-img ${addClass}`}><img src={img} alt="images" /></picture>
+          </div>
+        </div>
+      </SwiperSlide>
+    )
+  }
 
   return (
     <Swiper
@@ -30,32 +42,18 @@ const SwiperHome = ({...props}) => {
       modules={[Scrollbar]}
     >
 
-      <SwiperSlide>
-        <div className="home__slider-block">
-          <div className="home__slider-cont">
-            <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-          </div>
-        </div>
-      </SwiperSlide>
+      {props.images.length ?
+        props.images.map(img => swiperSlideBlock(img, ''))
+      : 
+        swiperSlideBlock(noPhoto, 'home__slider-img--noPhoto')
+      }
 
-      <SwiperSlide>
-        <div className="home__slider-block">
-          <div className="home__slider-cont">
-            <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-          </div>
-        </div>
-      </SwiperSlide>
-
-      <SwiperSlide>
-        <div className="home__slider-block">
-          <div className="home__slider-cont">
-            <picture className="home__slider-img"><img src={slider1} alt="images" /></picture>
-          </div>
-        </div>
-      </SwiperSlide>
-
-      <div className={`home__slider-prev ${swiperIndex === 'first' ? '' : 'active'}`} onClick={() => swiper.slidePrev()} />
-      <div className={`home__slider-next ${swiperIndex === 'last' ? '' : 'active'}`} onClick={() => swiper.slideNext()} />
+      {props.images.length > 1 ? 
+        <>
+          <div className={`home__slider-prev ${swiperIndex === 'first' ? '' : 'active'}`} onClick={() => swiper.slidePrev()} />
+          <div className={`home__slider-next ${swiperIndex === 'last' ? '' : 'active'}`} onClick={() => swiper.slideNext()} />
+        </>
+      : false}
 
     </Swiper> 
   )

@@ -94,7 +94,7 @@ const Main = ({...props}) => {
     // }
   }
 
-  
+
   const onCopyFn = () => {
     setActiveDone(true);
     setTimeout(() => setActiveDone(false), 1000);
@@ -117,7 +117,7 @@ const Main = ({...props}) => {
 
               <div className="home__cont-slider">
 
-                <SwiperHome />
+                <SwiperHome images={data.categoryImages}/>
 
               </div>
 

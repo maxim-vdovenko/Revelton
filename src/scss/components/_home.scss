@@ -141,6 +141,25 @@
           left: 0;
         }
       }
+
+      &--noPhoto {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        @media (max-width: $screen_md) {
+          display: flex;
+          height: 160px;
+          padding-bottom: 0;
+        }
+
+        > img {
+          position: relative;
+          width: 80px;
+          height: 80px;
+          border-radius: 0;
+        }
+      }
     }
   }
 
