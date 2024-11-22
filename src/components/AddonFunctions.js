@@ -1,3 +1,5 @@
+import Cookies from 'js-cookie';
+
 const hotelInformation = [
   { 
     id: 'ReveltonStudiosFrantiskovyLazne1', 
@@ -61,8 +63,23 @@ const optionsCountry = [
 ];
 
 const getQueryParameter = value => {
+  let paramToken = '';
+
   const searchParams = new URLSearchParams(window.location.search);
-  const paramToken = searchParams.get(value);
+  const param = searchParams.get(value);
+
+  if (param) {
+    Cookies.set(value, param, { expires: 7 });
+    return param;
+  } 
+
+  if (Cookies.get(value)) {
+    paramToken = Cookies.get(value);
+  }
+  
+  // /?token=a98e3df2-09bb-4865-a0da-b1f50160839d 
+  // /?token=95ee46af-357c-4b36-a8e7-b22e0138bf11
+
   return paramToken;
 }
 
