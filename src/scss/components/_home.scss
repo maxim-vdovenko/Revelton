@@ -482,6 +482,7 @@
     background: url('../../img/home-video-check-in.png') center no-repeat;
     background-size: cover;
     overflow: hidden;
+    user-select: none;
 
     @media (max-width: $screen_lg) {
       height: 112px;

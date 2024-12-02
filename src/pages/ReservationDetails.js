@@ -1,13 +1,88 @@
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import { NavLink } from 'react-router-dom';
+import { getQueryParameter, dateInfo, nightInfo, getHotelInfo } from '../components/AddonFunctions';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { ModalDone } from '../components/Modals';
 
 const ReservationDetails = ({...props}) => {
+  const domain = process.env.REACT_APP_DOMAIN;
+
+  const [dataOriginal, setDataOriginal] = useState(null);
+  const [data, setData] = useState(null);
+  
+  const [hotelName, setHotelName] = useState(null);
+  const [hotelFullAddress, setHotelFullAddress] = useState(null);
+
+  const [guestName, setGuestName] = useState(null);
+  const [guestSurname, setGuestSurname] = useState(null);
+  const [guestQuantity, setGuestQuantity] = useState(null);
+  
   const [PDF, setPDF] = useState(true);
   const [activeDone, setActiveDone] = useState(false);
+
+  useEffect(() => {
+    getAPI_ReservationDetails();
+    getAPIGuest();
+  }, []);
+
+  useEffect(() => {
+    if (!dataOriginal) return;
+
+    const info = getHotelInfo(dataOriginal);
+    let infoData = dataOriginal;
+    infoData.startUtc = 'startUtc' in dataOriginal ? dateInfo(dataOriginal.startUtc, props.language) : '-';
+    infoData.endUtc = 'endUtc' in dataOriginal ? dateInfo(dataOriginal.endUtc, props.language) : '-';
+    infoData.timeDifference = nightInfo(infoData.startUtc, infoData.endUtc, props.language);
+    // infoData.timeDifference = nightInfo('10.27.2024', '10.27.2024', props.language);
+    infoData.nights = infoData.timeDifference.days;
+
+    setData(infoData);
+    
+    setHotelName(info.name);
+    setHotelFullAddress(info.fullAddress);
+
+    // console.log('--useEffect---------------------------');
+    // console.log( dataOriginal )
+    // console.log( infoData.startUtc )
+    // console.log( infoData.endUtc )
+    // console.log( infoData.nights )
+
+  }, [dataOriginal]);
+
+  const getAPIGuest = async () => {
+    const token = getQueryParameter('token');
+    const guest = await axios.get(`${domain}/companions/${token}`);
+
+    if (guest.status === 200) {
+      const companions = guest.data.companions;
+      setGuestName(companions[0].firstName);
+      setGuestSurname(companions[0].lastName);
+      setGuestQuantity(companions.length);
+    }
+  }
+
+  const getAPI_ReservationDetails = async () => {
+    const token = getQueryParameter('token');
+
+    await axios({
+      method: 'get',
+      url: `${domain}/reservation/${token}`
+    })
+    .then((response) => {
+      if (response.status === 200) {
+
+        // console.log('--data---------------------------');
+        // console.log( response.data )
+
+        setDataOriginal(response.data);
+      }
+    }, error => {
+      console.log(error);
+    });
+  }
 
   return (
     <>
@@ -15,77 +90,95 @@ const ReservationDetails = ({...props}) => {
         language={props.language}
         setLanguage={props.setLanguage}
       />
-      
-      <section className="step step--topIndent">
 
-        <div className="container">
+      {data ? 
+        <section className="step step--topIndent">
 
-          <div className="step__container">
+          <div className="container">
 
-            <div className="titleBlock">
-              <h2>Reservation details</h2>
-              <p>Everything you need to know</p>
-            </div>
+            <div className="step__container">
 
-            <div className="reservationDetails">
-
-              <div className="reservationDetails__block">
-                <span className="reservationDetails__title">Reservation details</span>
-
-                <ul className="reservationDetails__list">
-                  <li>
-                    <span>Check-in and Check-out</span>
-                    <b>21.11.2024–22.11.2024, 1 night</b>
-                  </li>
-
-                  <li>
-                    <span>Main Guest</span>
-                    <b>John Doe</b>
-                  </li>
-
-                  <li>
-                    <span>Guests</span>
-                    <b>1 adult</b>
-                  </li>
-
-                  <li>
-                    <span>Rate</span>
-                    <b>Fully Flexible</b>
-                  </li>
-                </ul>
+              <div className="titleBlock">
+                <h2>Reservation details</h2>
+                <p>Everything you need to know</p>
               </div>
 
-              <div className="reservationDetails__block">
-                <span className="reservationDetails__title">Property Details</span>
+              <div className="reservationDetails">
 
-                <ul className="reservationDetails__list">
-                  <li>
-                    <span>Hotel</span>
-                    <b>Revelton Studios Frantiskovy Lazne</b>
-                  </li>
+                <div className="reservationDetails__block">
+                  <span className="reservationDetails__title">Reservation details</span>
 
-                  <li>
-                    <span>Apartment</span>
-                    <b>Studio Vogue for 3. Floor 1, Apartment 112</b>
-                  </li>
-                </ul>
+                  <ul className="reservationDetails__list">
+                    <li>
+                      <span>Check-in and Check-out</span>
+                      {data ? 
+                        <b>{data.startUtc + ' – ' + data.endUtc + ', ' + data.nights + ' night'}</b>
+                      : false}
+                    </li>
+
+                    {guestName || guestSurname ?
+                      <li>
+                        <span>Main Guest</span>
+                        <b>{guestName + ' ' + guestSurname}</b>
+                      </li>
+                    : false}
+              
+                    {guestQuantity ? 
+                      <li>
+                        <span>Guests</span>
+                        <b>{guestQuantity} adult</b>
+                      </li>
+                    :false}
+                
+                    {data.rateGroupName ? 
+                      <li>
+                        <span>Rate</span>
+                        <b>{data.rateGroupName}</b>
+                      </li>
+                    : false}
+                  </ul>
+                </div>
+
+                <div className="reservationDetails__block">
+                  <span className="reservationDetails__title">Property Details</span>
+
+                  <ul className="reservationDetails__list">
+
+                    {hotelName ? 
+                      <li>
+                        <span>Hotel</span>
+                        <b>{hotelName}</b>
+                      </li>
+                    : false}
+                 
+                    {hotelFullAddress ? 
+                      <li>
+                        <span>Apartment</span>
+                        <b>{hotelFullAddress}</b>
+                      </li>
+                    : false}  
+
+                  </ul>
+                </div>
+
               </div>
 
-            </div>
+              <div className="step__button">
+                <NavLink className="button button--tertiary" to="/">back</NavLink>
+                <button className="button" onClick={() => {
+                  if (!PDF) return;
+                  setActiveDone(true);
+                }}>Download PDF</button>
+              </div>
 
-            <div className="step__button">
-              <NavLink className="button button--tertiary" to="/">back</NavLink>
-              <button className="button" onClick={() => {
-                if (!PDF) return;
-                setActiveDone(true);
-              }}>Download PDF</button>
             </div>
 
           </div>
 
-        </div>
-
-      </section>  
+        </section>  
+      : 
+        <div className="preloader"></div>
+      }
 
       <ModalDone
         title={'Done!'} 

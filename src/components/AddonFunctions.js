@@ -1,4 +1,5 @@
 import Cookies from 'js-cookie';
+import moment from 'moment';
 
 const hotelInformation = [
   { 
@@ -62,6 +63,26 @@ const optionsCountry = [
   { value: 'lv', label: 'LV' }
 ];
 
+const getHotelInfo = data => {
+  const addressInfo = hotelInformation.find(e => e.id === data.hotelTitle);
+  const floor = 'apartmentFloor' in data ? data.apartmentFloor : '-';
+  const apartment = 'apartmentNumber' in data ? data.apartmentNumber : '-';
+  const floorRoom = `Floor ${floor}, Apartment ${apartment}`;
+
+  return {
+    name: addressInfo.name,
+    address: addressInfo.address,
+    floor,
+    apartment,
+    floorRoom,
+    fullAddress: addressInfo.address + ', ' + floorRoom,
+    links: {
+      map: addressInfo.map,
+      video: addressInfo.video
+    }
+  }
+}
+
 const getQueryParameter = value => {
   let paramToken = '';
 
@@ -79,6 +100,9 @@ const getQueryParameter = value => {
   
   // /?token=a98e3df2-09bb-4865-a0da-b1f50160839d 
   // /?token=95ee46af-357c-4b36-a8e7-b22e0138bf11
+
+  // http://localhost:3000/reservation-details
+  // http://localhost:3000/step-guest-details
 
   return paramToken;
 }
@@ -104,8 +128,48 @@ const transformDateTime = value => {
   return {date, time}
 }
 
+const dateInfo = (value, language) => {
+  const dateValue = new Date(value);
+  let date = '';
+
+  const ds = dateValue.getDate();
+  const ms = dateValue.getMonth() + 1;
+
+  const days = ds < 10 ? `0${ds}` : ds;
+  const months = ms < 10 ? `0${ms}` : ms;
+  const years = dateValue.getFullYear();
+
+  if (language === 'RU') {
+    date = days + '.' + months + '.' + years;
+  } else {
+    date = months + '.' + days + '.' + years;
+  }
+
+  return date;
+}
+
+const nightInfo = (dateStart, dateEnd, language) => {
+  const frm = language === 'RU' ? 'DD.MM.YYYY' : 'MM.DD.YYYY';
+
+  const dateValueStart = new Date(dateStart);
+  const dateValueEnd = new Date(dateEnd);
+
+  let start = moment([dateValueEnd.getFullYear(), dateValueEnd.getMonth(), dateValueEnd.getDate()]);
+  let end = moment([dateValueStart.getFullYear(), dateValueStart.getMonth(), dateValueStart.getDate()]);
+
+  let years = start.diff(end, 'year');
+  end.add(years, 'years');
+
+  let months = start.diff(end, 'months');
+  end.add(months, 'months');
+
+  var days = start.diff(end, 'days');
+
+  return {years, months, days};
+}
+
 const wifiInfo = value => {
 
 }
 
-export { optionsCountry, getQueryParameter, getWithoutSpaces, transformDateTime, wifiInfo, hotelInformation };
+export { optionsCountry, getQueryParameter, getHotelInfo, getWithoutSpaces, transformDateTime, dateInfo, wifiInfo, nightInfo, hotelInformation };

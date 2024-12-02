@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 
 import { ModalConfirmation, ModalDone } from '../components/Modals';
 import { Field, SelectField } from '../components/Fields';
-import { optionsCountry } from '../components/AddonFunctions';
+import { optionsCountry, getQueryParameter } from '../components/AddonFunctions';
 
 import Header from '../components/Header';
 import StepBar from '../components/StepBar';
@@ -63,9 +63,10 @@ const StepGuestDetails = ({...props}) => {
   }, [confirmationDelete]);
 
   const getAPIGuest = async () => {
-    const all = await axios.get(`${domain}/companions/${mewsId}`);
+    const token = getQueryParameter('token');
+    const all = await axios.get(`${domain}/companions/${token}`);
     
-    if (all.status === 200 && all.statusText === 'OK') {
+    if (all.status === 200) {
       if (all.data.availableGuestsNumber) setQuantity(all.data.availableGuestsNumber);
       if (all.data.companions.length) {
         setAllGuests(all.data.companions);
@@ -76,8 +77,8 @@ const StepGuestDetails = ({...props}) => {
   const postAPIGuest = async (listGuests) => {
     if (!limiterClick) return;
     setLimiterClick(false);
-
-    const url = `${domain}/companion/${mewsId}`
+    const token = getQueryParameter('token');
+    const url = `${domain}/companion/${token}`
     const list = listGuests.map(e => {
       if (e.phoneNumber[0] === '+') return e;
       else return {...e, phoneNumber: '+' + e.phoneNumber};
@@ -91,7 +92,7 @@ const StepGuestDetails = ({...props}) => {
       data: bodyData
     })
     .then((response) => {
-      if (response.status === 200 && response.statusText === 'OK') {
+      if (response.status === 200) {
         if (response.data.companions.length) {
 
           console.log('Status send: OK');

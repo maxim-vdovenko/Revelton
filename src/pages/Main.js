@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { NavLink } from 'react-router-dom';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { getQueryParameter, transformDateTime, hotelInformation, wifiInfo, getWithoutSpaces } from '../components/AddonFunctions';
+import { getQueryParameter, transformDateTime, hotelInformation, getHotelInfo, wifiInfo, getWithoutSpaces } from '../components/AddonFunctions';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -23,11 +23,12 @@ const Main = ({...props}) => {
   const [dataOriginal, setDataOriginal] = useState(null);
   const [data, setData] = useState(null);
 
-  const [hotelInfo, setHotelInfo] = useState(null);
+  const [hotelLinks, setHotelLinks] = useState(null);
   const [hotelName, setHotelName] = useState(null);
   const [hotelAddress, setHotelAddress] = useState(null);
   const [hotelFloor, setHotelFloor] = useState(null);
   const [hotelApartment, setHotelApartment] = useState(null);
+  const [hotelFloorRoom, setHotelFloorRoom] = useState(null);
 
   const [activeManageStay, setActiveManageStay] = useState(false);
 
@@ -49,16 +50,14 @@ const Main = ({...props}) => {
     infoData.endUtc = 'endUtc' in dataOriginal ? transformDateTime(dataOriginal.endUtc) : '-';
 
     setData(infoData);
-    
-    const addressInfo = hotelInformation.find(e => e.id === infoData.hotelTitle);
-    setHotelInfo(addressInfo);
-    setHotelName(addressInfo.name);
-    setHotelAddress(addressInfo.address);
-    setHotelFloor('apartmentFloor' in dataOriginal ? dataOriginal.apartmentFloor : '-');
-    setHotelApartment('apartmentNumber' in dataOriginal ? dataOriginal.apartmentNumber : '-');
 
-    // console.log( dataOriginal )
-    // console.log( hotelInfo )
+    const info = getHotelInfo(dataOriginal);
+    setHotelLinks(info.links);
+    setHotelName(info.name);
+    setHotelAddress(info.address);
+    setHotelFloor(info.floor);
+    setHotelApartment(info.apartment);
+    setHotelFloorRoom(info.floorRoom);
 
   }, [dataOriginal]);
 
@@ -76,8 +75,8 @@ const Main = ({...props}) => {
       if (response.status === 200) {
         setDataOriginal(response.data);
 
-        console.log('response-------------------');
-        console.log( response )
+        // console.log('response-------------------');
+        // console.log( response.data.startUtc )
       }
 
     }, error => {
@@ -155,10 +154,10 @@ const Main = ({...props}) => {
               <div className="home__cont-bottom">
 
                 <div className="home__address">
-                  <p>{hotelAddress}, <b>Floor {hotelFloor}, Apartment {hotelApartment}</b></p>
+                  <p>{hotelAddress}, <b>{hotelFloorRoom}</b></p>
 
-                  <CopyToClipboard text={`${hotelAddress}, Floor ${hotelFloor}, Apartment ${hotelApartment}`} onCopy={onCopyFn}>
-                    <div className="home__copy" onClick={e => setCopyData(`${hotelAddress}, Floor ${hotelFloor}, Apartment ${hotelApartment}`)} />
+                  <CopyToClipboard text={`${hotelAddress}, ${hotelFloorRoom}`} onCopy={onCopyFn}>
+                    <div className="home__copy" onClick={e => setCopyData(`${hotelAddress}, ${hotelFloorRoom}`)} />
                   </CopyToClipboard>
                 </div>
 
@@ -452,8 +451,8 @@ const Main = ({...props}) => {
 
       <ModalVideo 
         title={'Washing machine'}
-        url={hotelInfo ? hotelInfo.video : false}
-        urlMap={hotelInfo ? hotelInfo.map : false}
+        url={hotelLinks ? hotelLinks.video : false}
+        urlMap={hotelLinks ? hotelLinks.map : false}
         activeVideo={activeVideo}
         setActiveVideo={setActiveVideo}
       />
