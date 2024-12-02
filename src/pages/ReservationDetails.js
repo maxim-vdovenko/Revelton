@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { jsPDF } from "jspdf";
 import { NavLink } from 'react-router-dom';
 import { getQueryParameter, dateInfo, nightInfo, getHotelInfo } from '../components/AddonFunctions';
 
@@ -80,12 +81,47 @@ const ReservationDetails = ({...props}) => {
     });
   }
 
-  const getAPIpdf = async () => {
-    // const token = getQueryParameter('token');
-    // const file = await axios.get(`${domain}/reservation/invoice/${token}`);
+  // const getAPIpdf = async () => {
+  //   const token = getQueryParameter('token');
+  //   const file = await axios.get(`${domain}/reservation/invoice/${token}`);
 
-    // console.log('--getAPIpdf-------------------------');
-    // console.log(file);
+  //   console.log('--getAPIpdf-------------------------');
+  //   console.log(file);
+  // }
+
+  const getAPIpdf = () => {
+    const indentLeft = 30;
+    const doc = new jsPDF({orientation: 'portrait', unit: 'pt', format: 'a4', compress: true});
+    
+		doc.setFont('Helvetica', 'bold').setFontSize(22).text('Reservation details', indentLeft, 30, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(16).setTextColor(130, 130, 130).text('Everything you need to know', indentLeft, 55, null, null);
+
+    doc.setDrawColor(130, 130, 130);
+    doc.setLineWidth(1).line(indentLeft, 75, 400, 75);
+    
+    doc.setFont('Helvetica', 'bold').setFontSize(14).setTextColor(0, 0, 0).text('Reservation details', indentLeft, 100, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Check-in and Check-out', indentLeft, 130, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(14).setTextColor(0, 0, 0).text(data.startUtc + ' – ' + data.endUtc + ', ' + data.nights + ' night', indentLeft, 150, null, null);
+  
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Main Guest', indentLeft, 180, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(14).setTextColor(0, 0, 0).text(guestName + ' ' + guestSurname, indentLeft, 200, null, null);
+
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Guests', indentLeft, 230, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(14).setTextColor(0, 0, 0).text(guestQuantity + ' adult', indentLeft, 250, null, null);
+
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Rate', indentLeft, 280, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(14).setTextColor(0, 0, 0).text(data.rateGroupName, indentLeft, 300, null, null);
+
+    doc.setLineWidth(1).line(indentLeft, 320, 400, 320);
+
+    doc.setFont('Helvetica', 'bold').setFontSize(14).setTextColor(0, 0, 0).text('Property Details', indentLeft, 345, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Hotel', indentLeft, 375, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(13).setTextColor(0, 0, 0).text(hotelName, indentLeft, 395, null, null);
+  
+    doc.setFont('Helvetica', 'normal').setFontSize(10).setTextColor(130, 130, 130).text('Apartment', indentLeft, 425, null, null);
+    doc.setFont('Helvetica', 'normal').setFontSize(13).setTextColor(0, 0, 0).text(hotelFullAddress, indentLeft, 445, null, null);
+
+    doc.save('a4.pdf');
   }
 
   return (
