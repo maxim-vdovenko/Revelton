@@ -1,10 +1,33 @@
 import { useState, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const Information = ({...props}) => {
+  const location = useLocation();
+  const { state } = location;
+
+  const [stateIndex, setStateIndex] = useState(null);
+  const [menuList, setMenuList] = useState([
+    {
+      title: 'In the hotel',
+      quantity: 7
+    },
+    {
+      title: 'In the city',
+      quantity: 4
+    },
+    {
+      title: 'For emergency',
+      quantity: 3
+    }
+  ]);
+
+  useEffect(() => {
+    setStateIndex(state ? state.index : 0);
+  }, []);
+
   return (
     <>
       <Header language={props.language} setLanguage={props.setLanguage} />
@@ -27,9 +50,9 @@ const Information = ({...props}) => {
 
           <div className="navigation-menu">
             <ul className="navigation-menu__list">
-              <li className="active"><span>In the hotel <b>8</b></span></li>
-              <li><span>In the city <b>4</b></span></li>
-              <li><span>For emergency <b>3</b></span></li>
+              {menuList.map((element, index) => {
+                return <li key={index} onClick={() => setStateIndex(index)} className={stateIndex === index ? 'active' : ''}><span>{element.title} <b>{element.quantity}</b></span></li>
+              })}
             </ul>
           </div>
 
@@ -108,15 +131,6 @@ const Information = ({...props}) => {
               </div>
 
             </div> 
-
-
-            
-
-
-
-
-
-
 
 
 

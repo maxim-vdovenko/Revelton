@@ -46,6 +46,7 @@
   &__box {
     @include flex();
     width: 100%;
+    text-decoration: none;
 
     @media (max-width: $screen_md) {
       display: block;

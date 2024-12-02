@@ -367,7 +367,7 @@ const Main = ({...props}) => {
 
               <div className="usefulInformation__block">
 
-                <div className="usefulInformation__box">
+                <NavLink className="usefulInformation__box" to="/information" state={{index: 0}}>
 
                   <div className="usefulInformation__body usefulInformation__body--hotel">
                     <span className="usefulInformation__body-title">In the hotel</span>
@@ -376,13 +376,13 @@ const Main = ({...props}) => {
                     </div>
                   </div>
 
-                </div>
+                </NavLink>
 
               </div>
 
               <div className="usefulInformation__block">
 
-                <div className="usefulInformation__box">
+                <NavLink className="usefulInformation__box" to="/information" state={{index: 1}}>
 
                   <div className="usefulInformation__body usefulInformation__body--city">
                     <span className="usefulInformation__body-title">In the city</span>
@@ -391,13 +391,13 @@ const Main = ({...props}) => {
                     </div>
                   </div>
 
-                </div>
+                </NavLink>
 
               </div>
 
               <div className="usefulInformation__block">
 
-                <div className="usefulInformation__box">
+                <NavLink className="usefulInformation__box" to="/information" state={{index: 2}}>
 
                   <div className="usefulInformation__body usefulInformation__body--situations">
                     <span className="usefulInformation__body-title">For urgent situations</span>
@@ -406,7 +406,7 @@ const Main = ({...props}) => {
                     </div>
                   </div>
 
-                </div>
+                </NavLink>
 
               </div>
 

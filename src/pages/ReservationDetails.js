@@ -73,15 +73,19 @@ const ReservationDetails = ({...props}) => {
     })
     .then((response) => {
       if (response.status === 200) {
-
-        // console.log('--data---------------------------');
-        // console.log( response.data )
-
         setDataOriginal(response.data);
       }
     }, error => {
       console.log(error);
     });
+  }
+
+  const getAPIpdf = async () => {
+    // const token = getQueryParameter('token');
+    // const file = await axios.get(`${domain}/reservation/invoice/${token}`);
+
+    // console.log('--getAPIpdf-------------------------');
+    // console.log(file);
   }
 
   return (
@@ -167,6 +171,7 @@ const ReservationDetails = ({...props}) => {
                 <NavLink className="button button--tertiary" to="/">back</NavLink>
                 <button className="button" onClick={() => {
                   if (!PDF) return;
+                  getAPIpdf();
                   setActiveDone(true);
                 }}>Download PDF</button>
               </div>
