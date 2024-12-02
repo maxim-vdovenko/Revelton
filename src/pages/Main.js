@@ -187,10 +187,11 @@ const Main = ({...props}) => {
 
                   <div className="home__bottom-right">
 
-                    <div className="home__informer">
+                    <a className="home__informer" href={hotelLinks.video} target="_blank" rel="noreferrer">
                       <span>How to check-in</span>
-                      <div className="home__informer-play" onClick={() => setActiveVideo(true)} />
-                    </div>
+                      {/* <div className="home__informer-play" onClick={() => setActiveVideo(true)} /> */}
+                      <div className="home__informer-play" />
+                    </a>
 
                   </div>
 

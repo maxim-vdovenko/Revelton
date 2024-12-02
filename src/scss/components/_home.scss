@@ -473,6 +473,7 @@
   }
 
   &__informer {
+    $informer: &;
     @include flex();
     align-items: center;
     justify-content: space-between;
@@ -483,6 +484,7 @@
     background-size: cover;
     overflow: hidden;
     user-select: none;
+    text-decoration: none;
 
     @media (max-width: $screen_lg) {
       height: 112px;
@@ -509,6 +511,13 @@
       background-size: contain;
       cursor: pointer;
       user-select: none;
+      transition: transform .2s ease;
+    }
+
+    &:hover {
+      #{$informer}-play {
+        transform: scale(1.25);
+      }
     }
   }
 }
